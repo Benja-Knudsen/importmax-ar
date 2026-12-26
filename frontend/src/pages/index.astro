@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Inicio | Importmax AR" description="Bienvenido a Importmax AR.">
+	<section class="hero">
+		<div class="container">
+			<h1>Importmax AR</h1>
+			<p>Estructura base lista para comenzar a construir las secciones y páginas del sitio.</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		background-color: var(--color-h3);
+		padding-block: var(--space-xl);
+	}
+
+	.hero p {
+		max-width: 60ch;
+		color: rgba(255, 255, 255, 0.85);
+		font-size: var(--text-lg);
+		margin-bottom: 0;
+	}
+</style>

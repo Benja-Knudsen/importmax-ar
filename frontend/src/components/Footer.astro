@@ -1,0 +1,27 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<p>&copy; {currentYear} Importmax AR. Todos los derechos reservados.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-border);
+		background-color: var(--color-surface);
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
+	.footer-inner {
+		padding-block: var(--space-lg);
+		text-align: center;
+	}
+
+	.footer-inner p {
+		margin-bottom: 0;
+	}
+</style>

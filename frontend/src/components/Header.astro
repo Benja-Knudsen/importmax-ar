@@ -1,0 +1,95 @@
+---
+interface NavItem {
+	label: string;
+	href: string;
+}
+
+// Agregá aquí las nuevas rutas a medida que crees páginas en src/pages/
+const navItems: NavItem[] = [
+	{ label: 'Inicio', href: '/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="/">Importmax AR</a>
+
+		<nav aria-label="Navegación principal">
+			<ul class="nav-list">
+				{
+					navItems.map((item) => {
+						const isActive = currentPath === item.href;
+						return (
+							<li>
+								<a
+									class:list={['nav-link', { active: isActive }]}
+									href={item.href}
+									aria-current={isActive ? 'page' : undefined}
+								>
+									{item.label}
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--color-border);
+		background-color: var(--color-bg);
+	}
+
+	.header-inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+		padding-block: var(--space-md);
+	}
+
+	.brand {
+		font-size: var(--text-lg);
+		font-weight: 700;
+		color: var(--color-h3);
+		text-decoration: none;
+	}
+
+	.nav-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm) var(--space-md);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-link {
+		display: inline-block;
+		padding-block: var(--space-xs);
+		color: var(--color-text-muted);
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	.nav-link:hover,
+	.nav-link.active {
+		color: var(--color-primary);
+	}
+
+	.nav-link.active {
+		border-bottom: 2px solid var(--color-primary);
+	}
+
+	@media (min-width: 48rem) {
+		.header-inner {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+</style>
