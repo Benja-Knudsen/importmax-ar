@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import OperationsTabs from '../components/OperationsTabs.astro';
 import { Image } from 'astro:assets';
 import landingImg from '../assets/inicio/landing.jpeg';
 import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
@@ -179,6 +180,7 @@ const pasos: Paso[] = [
 	<section class="examples-section">
 		<div class="container">
 			<h2 class="examples-title">Algunos ejemplos de nuestras operaciones:</h2>
+			<OperationsTabs />
 		</div>
 	</section>
 

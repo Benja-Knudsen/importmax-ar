@@ -1,0 +1,373 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+import opCabezal1 from '../assets/inicio/operaciones/op-cabezal-1.jpg';
+import opCabezal2 from '../assets/inicio/operaciones/op-cabezal-2.jpg';
+import opCabezal3 from '../assets/inicio/operaciones/op-cabezal-3.png';
+
+export interface TimelineItem {
+	etiqueta?: string;
+	titulo?: string;
+	texto?: string;
+	puntos?: string[];
+	imagen?: ImageMetadata;
+	imagenAlt?: string;
+}
+
+export interface OperationTab {
+	id: string;
+	label: string;
+	items: TimelineItem[];
+}
+
+interface Props {
+	tabs?: OperationTab[];
+}
+
+// Datos de ejemplo: reemplazalos por tus operaciones reales e importá las imágenes desde src/assets/
+const defaultTabs: OperationTab[] = [
+	{
+		id: 'cabezal-de-cosecha',
+		label: 'Cabezal de cosecha',
+		items: [
+			{
+				etiqueta: 'Etapa 1',
+				puntos: ['Búsqueda e inspección en USA', 'Negociación y compra'],
+				imagen: opCabezal1,
+				imagenAlt: 'Búsqueda e inspección del cabezal de cosecha en USA',
+			},
+			{
+				etiqueta: 'Etapa 2',
+				puntos: [
+					'Lavado intensivo',
+					'Fumigación fitosanitaria',
+					'Exportación.',
+				],
+				imagen: opCabezal2,
+				imagenAlt: 'Lavado intensivo y fumigación fitosanitaria',
+			},
+			{
+				etiqueta: 'Etapa 3',
+				puntos: [
+					'Lavado intensivo',
+					'Fumigación fitosanitaria',
+					'Exportación.',
+				],
+				imagen: opCabezal3,
+				imagenAlt: 'Etapa 3 - Cabezal de cosecha',
+			},
+		],
+	},
+	{
+		id: 'operacion-2',
+		label: 'Operación 2',
+		items: [
+			{
+				etiqueta: 'Etapa 1',
+				titulo: 'Inspección técnica en origen',
+				texto: 'Ejemplo de descripción de la revisión técnica previa.',
+			},
+			{
+				etiqueta: 'Etapa 2',
+				titulo: 'Embarque hacia Argentina',
+				texto: 'Ejemplo de descripción de documentación y envío marítimo.',
+			},
+			{
+				etiqueta: 'Etapa 3',
+				titulo: 'Nacionalización y despacho',
+				texto: 'Ejemplo de descripción del retiro por parte del cliente final.',
+			},
+		],
+	},
+];
+
+const { tabs = defaultTabs } = Astro.props;
+---
+
+<div class="ops-tabs" data-ops-tabs>
+	<div class="tab-list" role="tablist" aria-label="Ejemplos de operaciones">
+		{
+			tabs.map((tab, index) => (
+				<button
+					type="button"
+					role="tab"
+					class="tab-btn"
+					id={`tab-${tab.id}`}
+					aria-controls={`panel-${tab.id}`}
+					aria-selected={index === 0 ? 'true' : 'false'}
+					tabindex={index === 0 ? 0 : -1}
+				>
+					{tab.label}
+				</button>
+			))
+		}
+	</div>
+
+	{
+		tabs.map((tab, index) => (
+			<div
+				role="tabpanel"
+				class="tab-panel"
+				id={`panel-${tab.id}`}
+				aria-labelledby={`tab-${tab.id}`}
+				hidden={index !== 0}
+			>
+				<ol class="timeline">
+					{tab.items.map((item) => (
+						<li class="timeline-item">
+							<span class="timeline-dot" aria-hidden="true" />
+
+							<div class="timeline-media">
+								{item.imagen ? (
+									<Image
+										src={item.imagen}
+										alt={item.imagenAlt ?? item.titulo ?? item.etiqueta ?? ''}
+										class="timeline-image"
+										loading="lazy"
+									/>
+								) : (
+									<div class="timeline-placeholder" aria-hidden="true">
+										<span>Espacio para imagen</span>
+									</div>
+								)}
+							</div>
+
+							<div class="timeline-content">
+								{item.etiqueta && (
+									<span class="timeline-tag">{item.etiqueta}</span>
+								)}
+								{item.titulo && <h3>{item.titulo}</h3>}
+								{item.texto && <p>{item.texto}</p>}
+								{item.puntos && (
+									<ul class="timeline-list">
+										{item.puntos.map((punto) => (
+											<li>{punto}</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-ops-tabs]').forEach((root) => {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+		const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+		function activate(targetIndex: number, focusTab = false) {
+			tabs.forEach((tab, i) => {
+				const isSelected = i === targetIndex;
+				tab.setAttribute('aria-selected', String(isSelected));
+				tab.tabIndex = isSelected ? 0 : -1;
+				panels[i].hidden = !isSelected;
+			});
+
+			if (focusTab) {
+				tabs[targetIndex].focus();
+			}
+		}
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => activate(index));
+
+			tab.addEventListener('keydown', (event) => {
+				if (event.key === 'ArrowRight') {
+					event.preventDefault();
+					activate((index + 1) % tabs.length, true);
+				} else if (event.key === 'ArrowLeft') {
+					event.preventDefault();
+					activate((index - 1 + tabs.length) % tabs.length, true);
+				}
+			});
+		});
+	});
+</script>
+
+<style>
+	/* Barra de pestañas (mobile-first) */
+	.tab-list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-sm);
+		margin-bottom: var(--space-xl);
+		border-bottom: 1px solid var(--color-border);
+		padding-bottom: var(--space-sm);
+	}
+
+	.tab-btn {
+		appearance: none;
+		background: transparent;
+		border: 2px solid transparent;
+		border-radius: var(--radius-sm);
+		padding: 0.625rem 1.25rem;
+		font-family: inherit;
+		font-size: var(--text-base);
+		font-weight: 600;
+		color: var(--color-text-muted);
+		cursor: pointer;
+		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.tab-btn:hover {
+		color: var(--color-h3);
+		background-color: var(--color-surface);
+	}
+
+	.tab-btn[aria-selected='true'] {
+		color: var(--color-h1);
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+	}
+
+	.tab-btn:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+	}
+
+	.tab-panel[hidden] {
+		display: none;
+	}
+
+	/* Zigzag Timeline (mobile: columna única con línea a la izquierda) */
+	.timeline {
+		position: relative;
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xl);
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0.5rem;
+		width: 2px;
+		background-color: var(--color-border);
+	}
+
+	.timeline-item {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-md);
+		align-items: center;
+	}
+
+	.timeline-dot {
+		position: absolute;
+		top: 0.5rem;
+		left: -1.875rem;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		background-color: var(--color-primary);
+		border: 2px solid var(--color-bg);
+		box-shadow: 0 0 0 2px var(--color-primary);
+	}
+
+	.timeline-image {
+		width: 100%;
+		height: auto;
+	}
+
+	.timeline-placeholder {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		background-color: var(--color-surface);
+		border: 2px dashed var(--color-border);
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
+	.timeline-tag {
+		display: inline-block;
+		font-size: var(--text-sm);
+		font-weight: 700;
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		margin-bottom: var(--space-xs);
+	}
+
+	.timeline-content h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.timeline-content p {
+		margin-bottom: 0;
+	}
+
+	.timeline-list {
+		margin: 0;
+		padding-left: 1.25rem;
+		color: var(--color-text);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+
+	/* PC: Zigzag real con línea central y lados alternados */
+	@media (min-width: 48rem) {
+		.timeline {
+			padding-left: 0;
+			gap: 3rem;
+		}
+
+		.timeline::before {
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		.timeline-item {
+			grid-template-columns: 1fr 1fr;
+			gap: 3.5rem;
+		}
+
+		.timeline-dot {
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+
+		/* Impares: imagen a la izquierda, texto a la derecha */
+		.timeline-item:nth-child(odd) .timeline-media {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		.timeline-item:nth-child(odd) .timeline-content {
+			grid-column: 2;
+			grid-row: 1;
+		}
+
+		/* Pares: texto a la izquierda, imagen a la derecha */
+		.timeline-item:nth-child(even) .timeline-content {
+			grid-column: 1;
+			grid-row: 1;
+			text-align: right;
+		}
+
+		.timeline-item:nth-child(even) .timeline-list {
+			padding-left: 0;
+			list-style-position: inside;
+		}
+
+		.timeline-item:nth-child(even) .timeline-media {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+</style>
