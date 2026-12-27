@@ -1,0 +1,241 @@
+---
+import { Image } from 'astro:assets';
+import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
+interface Paso {
+	titulo: string;
+	parrafos: string[];
+}
+
+const pasos: Paso[] = [
+	{
+		titulo: '🔍 1. Identificación del proveedor',
+		parrafos: [
+			'Selección de un vendedor confiable con equipo en buen estado y buen precio.',
+		],
+	},
+	{
+		titulo: '🔧 2. Inspección técnica previa',
+		parrafos: [
+			'Verificación técnica en origen por técnicos oficiales de cada marca.',
+		],
+	},
+	{
+		titulo: '📑 3. Registro como importador',
+		parrafos: [
+			'Inscripción del cliente final como Importador en la Aduana Argentina. (si el cliente final no es importador, este trámite tiene un costo de USD290 + IVA).',
+			'Esta inscripción debe estar lista antes que la carga llegue al puerto.',
+		],
+	},
+	{
+		titulo: '🧾 4. Compra directa',
+		parrafos: [
+			'Adquisición a nombre del usuario final argentino con emisión de factura (invoice) apta para exportación desde el país de origen. Transferencia de fondos de modo seguro directo al vendedor sin intermediarios de ningún tipo.',
+		],
+	},
+	{
+		titulo: '🚚 5. Logística interna en EE.UU',
+		parrafos: [
+			'Coordinación de traslado desde el predio del vendedor al puerto.',
+		],
+	},
+	{
+		titulo: '🌿 6. Documentación fitosanitaria',
+		parrafos: [
+			'Desinfección de la maquinaria y solicitud del certificado exigido por SENASA.',
+		],
+	},
+	{
+		titulo: '⚓ 7. Embarque internacional',
+		parrafos: ['Coordinación del embarque hacia Argentina.'],
+	},
+	{
+		titulo: '🛬 8. Recepción en puerto argentino',
+		parrafos: ['Supervisión de descarga y verificación de equipo.'],
+	},
+	{
+		titulo: '💰 9. Nacionalización',
+		parrafos: [
+			'Pago de flete, seguro, derechos e impuestos, cumplimiento de controles aduaneros y fitosanitarios. Patentamiento (en caso que corresponda).',
+		],
+	},
+	{
+		titulo: '🚜 10. Entrega final',
+		parrafos: ['Despacho o retiro del puerto por parte del usuario final.'],
+	},
+];
+---
+
+<section class="import-section">
+    <div class="container">
+        <h2 class="section-title">
+            Importación “por cuenta y orden del cliente final”
+        </h2>
+
+            <div class="import-layout">
+                <div class="intro-content">
+                    <h3>Pasos previos</h3>
+                    <p>
+                        Identifica una maquinaria de tu interés o expresanos tu necesidad, y
+                        contactate con nosotros para poder ofrecerte un equipo y una
+                        estimación de su costo de importación. (80 USD+IVA).
+                    </p>
+                </div>
+
+                <div class="intro-media-1">
+                    <Image
+                        src={pasosPreviosImg}
+                        alt="Maquinaria agrícola para importación"
+                        class="intro-image"
+                    />
+                </div>
+
+                <ol class="steps-list steps-part-1">
+                    {
+                        pasos.slice(0, 4).map((paso) => (
+                            <li>
+                                <h3>{paso.titulo}</h3>
+                                {paso.parrafos.map((texto) => (
+                                    <p>{texto}</p>
+                                ))}
+                            </li>
+                        ))
+                    }
+                </ol>
+
+                <div class="intro-media-2">
+                    {/*
+                        Guardá la segunda imagen en src/assets/inicio/ y reemplazá este div por:
+                        <Image
+                            src={segundaImg}
+                            alt="Descripción breve de la imagen"
+                            class="intro-image"
+                            loading="lazy"
+                        />
+                    */}
+                    <div class="image-placeholder" aria-hidden="true">
+                        <span>Espacio para imagen</span>
+                    </div>
+                </div>
+
+                <ol class="steps-list steps-part-2" start="5">
+                    {
+                        pasos.slice(4).map((paso) => (
+                            <li>
+                                <h3>{paso.titulo}</h3>
+                                {paso.parrafos.map((texto) => (
+                                    <p>{texto}</p>
+                                ))}
+                            </li>
+                        ))
+                    }
+                </ol>
+            </div>
+    </div>
+</section>
+<style>
+    .import-section {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.section-title {
+		color: var(--color-h2);
+		font-size: var(--text-xl);
+		margin-bottom: var(--space-lg);
+	}
+
+	/* Mobile: pasos previos -> imagen 1 -> pasos 1..4 -> imagen 2 -> pasos 5..10 */
+	.import-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-lg);
+		grid-template-areas:
+			'intro'
+			'media-1'
+			'steps-1'
+			'media-2'
+			'steps-2';
+	}
+
+	.intro-content {
+		grid-area: intro;
+	}
+
+	.intro-content h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.intro-content p {
+		margin-bottom: 0;
+	}
+
+	.intro-media-1 {
+		grid-area: media-1;
+	}
+
+	.intro-media-2 {
+		grid-area: media-2;
+	}
+
+	.intro-image {
+		width: 100%;
+		height: auto;
+	}
+
+	.image-placeholder {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		padding: var(--space-sm);
+		text-align: center;
+		background-color: var(--color-surface);
+		border: 2px dashed var(--color-border);
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
+	.steps-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-lg);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.steps-part-1 {
+		grid-area: steps-1;
+	}
+
+	.steps-part-2 {
+		grid-area: steps-2;
+	}
+
+	.steps-list h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.steps-list p {
+		margin-bottom: var(--space-sm);
+		padding-left: var(--space-lg);
+	}
+
+	.steps-list p:last-child {
+		margin-bottom: 0;
+	}
+
+    @media (min-width: 48rem) {
+		.import-layout {
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--space-xl);
+			row-gap: var(--space-lg);
+			align-items: start;
+			grid-template-areas:
+				'intro media-1'
+				'steps-1 media-1'
+				'steps-2 media-2';
+		}
+	}
+</style>
