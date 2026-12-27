@@ -16,7 +16,7 @@
 	--color-h1: #ffffff;
 	--color-h2: #db8300;
 	--color-h3: #1b1b1b;
-	--color-text: #7c7c7c;
+	--color-text: #383838;
 	--color-text-muted: #7c7c7c;
 
 	/* Tipografía */
@@ -86,14 +86,14 @@ h1 {
 
 h2 {
 	font-size: var(--text-xl);
-	line-height: 1.25;
+	line-height: 2.25;
 	color: var(--color-h2);
 	text-align: center;
 }
 
 h3 {
 	font-size: var(--text-lg);
-	line-height: 1.3;
+	line-height: 2;
 	color: var(--color-h3);
 }
 
