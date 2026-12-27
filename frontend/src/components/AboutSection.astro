@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import acerca1Img from '../assets/inicio/acerca-de-nosotros-1.jpg';
+import acerca2Img from '../assets/inicio/acerca-de-nosotros-2.jpg';
+---
+
+<section class="about-section">
+		<div class="container">
+			<h2 class="about-title">Acerca de IMPORT-MAX</h2>
+
+			<div class="about-grid">
+				<article class="about-item">
+					<Image
+						src={acerca1Img}
+						alt="Nuestra Historia - IMPORTMAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Nuestra Historia</h3>
+					<p>
+						IMPORTMAX se fundó con la misión de conectar las necesidades de
+						nuestros clientes locales, y las ofertas globales de todo tipo de
+						maquinaria de última tecnología, a costos convenientes.
+					</p>
+				</article>
+
+				<article class="about-item">
+					<Image
+						src={acerca2Img}
+						alt="Compromiso con la Calidad - IMPORT-MAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Compromiso con la Calidad</h3>
+					<p>
+						En IMPORT-MAX, nos comprometemos a ofrecer sólo los mejores
+						vehículos industriales. Cada máquina es inspeccionada minuciosamente
+						para garantizar su rendimiento y durabilidad.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+    <style>
+    /* Sección Acerca de IMPORT-MAX */
+	.about-section {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.about-title {
+		color: var(--color-h2);
+		margin-bottom: var(--space-lg);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-xl);
+	}
+
+	.about-item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.about-image {
+		width: 100%;
+		height: auto;
+		margin-bottom: var(--space-md);
+	}
+
+	.about-item h3 {
+		width: 92%;
+		margin-inline: auto;
+		margin-bottom: var(--space-xs);
+	}
+
+	.about-item p {
+		width: 92%;
+		margin-inline: auto;
+		margin-bottom: 0;
+	}
+    @media (min-width: 48rem) {
+		.about-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-xl);
+		}
+    }
+    </style>

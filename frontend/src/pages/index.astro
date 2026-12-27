@@ -7,8 +7,6 @@ import OperationsTabs from '../components/OperationsTabs.astro';
 import Contact from '../components/Contact.astro';
 import { Image } from 'astro:assets';
 import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
-import acerca1Img from '../assets/inicio/acerca-de-nosotros-1.jpg';
-import acerca2Img from '../assets/inicio/acerca-de-nosotros-2.jpg';
 import comunicateImg from '../assets/inicio/comunicate-con-nosotros.jpg';
 
 // Reemplazá estos datos con el número de WhatsApp (código de país + número, sin + ni espacios) y el correo real:
@@ -91,43 +89,7 @@ const pasos: Paso[] = [
 	<OperationsTabs />
 	<Contact />
 
-	<section class="about-section">
-		<div class="container">
-			<h2 class="about-title">Acerca de IMPORT-MAX</h2>
-
-			<div class="about-grid">
-				<article class="about-item">
-					<Image
-						src={acerca1Img}
-						alt="Nuestra Historia - IMPORTMAX"
-						class="about-image"
-						loading="lazy"
-					/>
-					<h3>Nuestra Historia</h3>
-					<p>
-						IMPORTMAX se fundó con la misión de conectar las necesidades de
-						nuestros clientes locales, y las ofertas globales de todo tipo de
-						maquinaria de última tecnología, a costos convenientes.
-					</p>
-				</article>
-
-				<article class="about-item">
-					<Image
-						src={acerca2Img}
-						alt="Compromiso con la Calidad - IMPORT-MAX"
-						class="about-image"
-						loading="lazy"
-					/>
-					<h3>Compromiso con la Calidad</h3>
-					<p>
-						En IMPORT-MAX, nos comprometemos a ofrecer sólo los mejores
-						vehículos industriales. Cada máquina es inspeccionada minuciosamente
-						para garantizar su rendimiento y durabilidad.
-					</p>
-				</article>
-			</div>
-		</div>
-	</section>
+	
 
 	<section class="import-section">
 		<div class="container">
@@ -351,46 +313,6 @@ const pasos: Paso[] = [
 	.examples-title {
 		color: var(--color-h2);
 		margin-bottom: var(--space-lg);
-	}
-
-	/* Sección Acerca de IMPORT-MAX */
-	.about-section {
-		padding-block: var(--space-xl);
-		background-color: var(--color-bg);
-	}
-
-	.about-title {
-		color: var(--color-h2);
-		margin-bottom: var(--space-lg);
-	}
-
-	.about-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: var(--space-xl);
-	}
-
-	.about-item {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.about-image {
-		width: 100%;
-		height: auto;
-		margin-bottom: var(--space-md);
-	}
-
-	.about-item h3 {
-		width: 92%;
-		margin-inline: auto;
-		margin-bottom: var(--space-xs);
-	}
-
-	.about-item p {
-		width: 92%;
-		margin-inline: auto;
-		margin-bottom: 0;
 	}
 
 	/* Sección Comunicate con nosotros */
