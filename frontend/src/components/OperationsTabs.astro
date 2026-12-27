@@ -6,18 +6,25 @@ import opCabezal1 from '../assets/inicio/operaciones/op-cabezal-1.jpg';
 import opCabezal2 from '../assets/inicio/operaciones/op-cabezal-2.jpg';
 import opCabezal3 from '../assets/inicio/operaciones/op-cabezal-3.png';
 
+export interface TimelineImage {
+	src?: ImageMetadata;
+	alt: string;
+	placeholder?: string;
+}
+
 export interface TimelineItem {
 	etiqueta?: string;
 	titulo?: string;
 	texto?: string;
 	puntos?: string[];
-	imagen?: ImageMetadata;
-	imagenAlt?: string;
+	imagenes: TimelineImage[];
 }
 
 export interface OperationTab {
 	id: string;
 	label: string;
+	titulo?: string;
+	descripcion?: string;
 	items: TimelineItem[];
 }
 
@@ -25,58 +32,270 @@ interface Props {
 	tabs?: OperationTab[];
 }
 
-// Datos de ejemplo: reemplazalos por tus operaciones reales e importá las imágenes desde src/assets/
+// Datos de operaciones: cuando subas las imágenes faltantes a src/assets/inicio/operaciones/,
+// importalas arriba y agregá `src: nombreImport` en cada objeto de `imagenes`.
 const defaultTabs: OperationTab[] = [
 	{
-		id: 'cabezal-de-cosecha',
-		label: 'Cabezal de cosecha',
+		id: 'equipo-completo-1',
+		label: 'Equipo de cosecha de Dealer Oficial',
+		titulo:
+			'Importación de equipo completo de cosecha de un concesionario oficial en USA',
+		descripcion:
+			'Texto pendiente: describir brevemente qué nos pidió nuestro cliente para esta operación.',
 		items: [
 			{
-				etiqueta: 'Etapa 1',
-				puntos: ['Búsqueda e inspección en USA', 'Negociación y compra'],
-				imagen: opCabezal1,
-				imagenAlt: 'Búsqueda e inspección del cabezal de cosecha en USA',
+				etiqueta: '1.Compra y Verificación en Origen',
+				puntos: [
+					'Búsqueda del equipo en varios proveedores, e inspección en USA.',
+					'Negociación directa con el dealer oficial de la marca.',
+				],
+				imagenes: [
+					{
+						alt: 'Búsqueda e inspección del equipo completo de cosecha en USA',
+						placeholder: 'op-equip-completo1-1',
+					},
+				],
 			},
 			{
-				etiqueta: 'Etapa 2',
+				etiqueta: '2.Preparación y logística a puerto',
 				puntos: [
-					'Lavado intensivo',
-					'Fumigación fitosanitaria',
-					'Exportación.',
+					'Contrato de logística especializada para traslado a puerto.',
+					'Adecuación para su transporte a puerto.',
 				],
-				imagen: opCabezal2,
-				imagenAlt: 'Lavado intensivo y fumigación fitosanitaria',
+				imagenes: [
+					{
+						alt: 'Logística especializada y adecuación para transporte a puerto',
+						placeholder: 'op-equip-completo1-2',
+					},
+				],
 			},
 			{
-				etiqueta: 'Etapa 3',
+				etiqueta: '3.Ingreso portuario, tratamiento fitosanitario y optimización de flete',
 				puntos: [
-					'Lavado intensivo',
-					'Fumigación fitosanitaria',
-					'Exportación.',
+					'Delivery en terminal portuaria.',
+					'Lavado intensivo y Fumigación fitosanitaria.',
+					'Configuración del eje trasero para transporte internacional y reducción de costos logísticos.',
 				],
-				imagen: opCabezal3,
-				imagenAlt: 'Etapa 3 - Cabezal de cosecha',
+				imagenes: [
+					{
+						alt: 'Delivery en terminal portuaria y lavado intensivo',
+						placeholder: 'op-equip-completo1-3',
+					},
+				],
+			},
+			{
+				etiqueta: '4.Aduana, régimen fiscal y logística de entrega',
+				puntos: [
+					'Inscripción (previa) del cliente como importador.',
+					'Despacho de aduanas.',
+					'Imputación en el régimen fiscal más conveniente.',
+					'Logística final al cliente.',
+				],
+				imagenes: [
+					{
+						alt: 'Despacho de aduanas y logística final al cliente',
+						placeholder: 'op-equip-completo1-4',
+					},
+				],
 			},
 		],
 	},
 	{
-		id: 'operacion-2',
-		label: 'Operación 2',
+		id: 'equipo-completo-2',
+		label: 'Equipo de cosecha de particular',
+		titulo:
+			'Compra e importación de equipo completo de cosecha a un farmer particular en USA',
+		descripcion:
+			'Texto pendiente: describir brevemente qué nos pidió nuestro cliente para esta operación.',
 		items: [
 			{
-				etiqueta: 'Etapa 1',
-				titulo: 'Inspección técnica en origen',
-				texto: 'Ejemplo de descripción de la revisión técnica previa.',
+				etiqueta: '1.Compra y Verificación en Origen',
+				puntos: [
+					'Búsqueda en varios proveedores, e inspección en USA.',
+					'Negociación y compra directa a un farmer.',
+				],
+				imagenes: [
+					{
+						alt: 'Búsqueda, inspección y compra directa a farmer en USA',
+						placeholder: 'op-equip-completo2-1',
+					},
+				],
 			},
 			{
-				etiqueta: 'Etapa 2',
-				titulo: 'Embarque hacia Argentina',
-				texto: 'Ejemplo de descripción de documentación y envío marítimo.',
+				etiqueta: '2.Preparación y logística a puerto',
+				puntos: [
+					'Lavado intensivo en la ubicación original.',
+					'Contrato de logística especializada para traslado a puerto.',
+				],
+				imagenes: [
+					{
+						alt: 'Lavado intensivo en ubicación original',
+						placeholder: 'op-equip-completo2-2',
+					},
+					{
+						alt: 'Logística especializada para traslado a puerto',
+						placeholder: 'op-equip-completo2-3',
+					},
+				],
 			},
 			{
-				etiqueta: 'Etapa 3',
-				titulo: 'Nacionalización y despacho',
-				texto: 'Ejemplo de descripción del retiro por parte del cliente final.',
+				etiqueta: '3.Ingreso portuario, asistencia técnica y tratamiento fitosanitario',
+				puntos: [
+					'Delivery en terminal portuaria.',
+					'Solución de inconveniente con mecánico especializado.',
+					'Fumigación fitosanitaria.',
+				],
+				imagenes: [
+					{
+						alt: 'Delivery en terminal portuaria y asistencia mecánica',
+						placeholder: 'op-equip-completo2-4',
+					},
+					{
+						alt: 'Fumigación fitosanitaria en terminal portuaria',
+						placeholder: 'op-equip-completo2-5',
+					},
+				],
+			},
+			{
+				etiqueta: '4.Aduana, régimen fiscal y logística de entrega',
+				puntos: [
+					'Despacho de aduanas.',
+					'Imputación en el régimen fiscal más conveniente.',
+					'Logística final al cliente.',
+				],
+				imagenes: [
+					{
+						alt: 'Despacho de aduanas y logística final al cliente',
+						placeholder: 'op-equip-completo2-6',
+					},
+				],
+			},
+		],
+	},
+	{
+		id: 'equipo-completo-3',
+		label: 'Equipo de cosecha de dealer',
+		titulo:
+			'Importación de equipo completo de cosecha de un dealer en USA',
+		descripcion:
+			'Texto pendiente: describir brevemente qué nos pidió nuestro cliente para esta operación.',
+		items: [
+			{
+				etiqueta: '1.Búsqueda y Verificación en Origen',
+				puntos: [
+					'Búsqueda del equipo solicitado por el cliente en distintos proveedores, e inspección en USA.',
+				],
+				imagenes: [
+					{
+						alt: 'Búsqueda del equipo solicitado en distintos proveedores',
+						placeholder: 'op-equip-completo3-1',
+					},
+					{
+						alt: 'Inspección del equipo en USA',
+						placeholder: 'op-equip-completo3-2',
+					},
+				],
+			},
+			{
+				etiqueta: '2.Negociación con mejoras técnicas y adquisición',
+				puntos: [
+					'Negociación donde se incluyeron modificaciones mecánicas en USA, requeridas por el cliente.',
+					'Compra del equipo.',
+				],
+				imagenes: [
+					{
+						alt: 'Negociación con modificaciones mecánicas y compra del equipo',
+						placeholder: 'op-equip-completo3-3',
+					},
+				],
+			},
+			{
+				etiqueta: '3.Ingreso portuario, acondicionamiento fitosanitario y exportación',
+				puntos: [
+					'Delivery en terminal portuaria.',
+					'Lavado intensivo',
+					'Fumigación fitosanitaria',
+					'Exportación desde USA.',
+				],
+				imagenes: [
+					{
+						alt: 'Delivery en terminal portuaria y lavado intensivo',
+						placeholder: 'op-equip-completo3-4',
+					},
+					{
+						alt: 'Fumigación fitosanitaria y exportación desde USA',
+						placeholder: 'op-equip-completo3-5',
+					},
+				],
+			},
+			{
+				etiqueta: '4.Aduana, régimen fiscal y logística de entrega',
+				puntos: [
+					'Despacho de aduanas.',
+					'Imputación en el régimen fiscal más conveniente.',
+					'Logística final al cliente.',
+				],
+				imagenes: [
+					{
+						alt: 'Despacho de aduanas',
+						placeholder: 'op-equip-completo3-6',
+					},
+					{
+						alt: 'Gestión fiscal de la operación',
+						placeholder: 'op-equip-completo3-7',
+					},
+					{
+						alt: 'Logística final al cliente',
+						placeholder: 'op-equip-completo3-8',
+					},
+				],
+			},
+		],
+	},
+	{
+		id: 'cabezal-de-cosecha',
+		label: 'Cabezal de cosecha',
+		titulo: 'Importación de cabezal de cosecha',
+		descripcion:
+			'Texto pendiente: describir brevemente qué nos pidió nuestro cliente para esta operación.',
+		items: [
+			{
+				etiqueta: '1.Compra y Verificación en Origen',
+				puntos: ['Búsqueda e inspección en USA.', 'Negociación y compra.'],
+				imagenes: [
+					{
+						src: opCabezal1,
+						alt: 'Búsqueda e inspección del cabezal de cosecha en USA',
+					},
+				],
+			},
+			{
+				etiqueta: '2.Acondicionamiento fitosanitario y exportación',
+				puntos: [
+					'Lavado intensivo.',
+					'Fumigación fitosanitaria.',
+					'Exportación.',
+				],
+				imagenes: [
+					{
+						src: opCabezal2,
+						alt: 'Lavado intensivo y fumigación fitosanitaria',
+					},
+				],
+			},
+			{
+				etiqueta: '3.Aduana, régimen fiscal y logística de entrega',
+				puntos: [
+					'Despacho de aduanas.',
+					'Imputación en el régimen fiscal mas conveniente.',
+					'Logística final al cliente.',
+				],
+				imagenes: [
+					{
+						src: opCabezal3,
+						alt: 'Etapa 3 - Cabezal de cosecha',
+					},
+				],
 			},
 		],
 	},
@@ -113,23 +332,35 @@ const { tabs = defaultTabs } = Astro.props;
 				aria-labelledby={`tab-${tab.id}`}
 				hidden={index !== 0}
 			>
+				{(tab.titulo || tab.descripcion) && (
+					<div class="tab-intro">
+						{tab.titulo && <h3>{tab.titulo}</h3>}
+						{tab.descripcion && <p>{tab.descripcion}</p>}
+					</div>
+				)}
+
 				<ol class="timeline">
 					{tab.items.map((item) => (
 						<li class="timeline-item">
 							<span class="timeline-dot" aria-hidden="true" />
 
-							<div class="timeline-media">
-								{item.imagen ? (
-									<Image
-										src={item.imagen}
-										alt={item.imagenAlt ?? item.titulo ?? item.etiqueta ?? ''}
-										class="timeline-image"
-										loading="lazy"
-									/>
-								) : (
-									<div class="timeline-placeholder" aria-hidden="true">
-										<span>Espacio para imagen</span>
-									</div>
+							<div
+								class="timeline-media"
+								data-count={item.imagenes.length}
+							>
+								{item.imagenes.map((img) =>
+									img.src ? (
+										<Image
+											src={img.src}
+											alt={img.alt}
+											class="timeline-image"
+											loading="lazy"
+										/>
+									) : (
+										<div class="timeline-placeholder" aria-hidden="true">
+											<span>{img.placeholder ?? 'Espacio para imagen'}</span>
+										</div>
+									)
 								)}
 							</div>
 
@@ -235,6 +466,21 @@ const { tabs = defaultTabs } = Astro.props;
 		display: none;
 	}
 
+	/* Encabezado introductorio de cada pestaña */
+	.tab-intro {
+		width: 100%;
+		text-align: left;
+		margin-bottom: var(--space-xl);
+	}
+
+	.tab-intro h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.tab-intro p {
+		margin-bottom: 0;
+	}
+
 	/* Zigzag Timeline (mobile: columna única con línea a la izquierda) */
 	.timeline {
 		position: relative;
@@ -276,6 +522,22 @@ const { tabs = defaultTabs } = Astro.props;
 		box-shadow: 0 0 0 2px var(--color-primary);
 	}
 
+	/* Grilla adaptable para 1, 2 o 3 imágenes por etapa */
+	.timeline-media {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-sm);
+	}
+
+	.timeline-media[data-count='2'],
+	.timeline-media[data-count='3'] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.timeline-media[data-count='3'] > :first-child {
+		grid-column: 1 / -1;
+	}
+
 	.timeline-image {
 		width: 100%;
 		height: auto;
@@ -286,6 +548,8 @@ const { tabs = defaultTabs } = Astro.props;
 		place-items: center;
 		width: 100%;
 		aspect-ratio: 4 / 3;
+		padding: var(--space-sm);
+		text-align: center;
 		background-color: var(--color-surface);
 		border: 2px dashed var(--color-border);
 		color: var(--color-text-muted);
@@ -357,12 +621,6 @@ const { tabs = defaultTabs } = Astro.props;
 		.timeline-item:nth-child(even) .timeline-content {
 			grid-column: 1;
 			grid-row: 1;
-			text-align: right;
-		}
-
-		.timeline-item:nth-child(even) .timeline-list {
-			padding-left: 0;
-			list-style-position: inside;
 		}
 
 		.timeline-item:nth-child(even) .timeline-media {
