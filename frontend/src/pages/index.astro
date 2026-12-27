@@ -98,6 +98,44 @@ const pasos: Paso[] = [
 		</div>
 	</section>
 
+	<section class="about-section">
+		<div class="container">
+			<h2 class="about-title">Acerca de IMPORT-MAX</h2>
+
+			<div class="about-grid">
+				<article class="about-item">
+					<Image
+						src={acerca1Img}
+						alt="Nuestra Historia - IMPORTMAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Nuestra Historia</h3>
+					<p>
+						IMPORTMAX se fundó con la misión de conectar las necesidades de
+						nuestros clientes locales, y las ofertas globales de todo tipo de
+						maquinaria de última tecnología, a costos convenientes.
+					</p>
+				</article>
+
+				<article class="about-item">
+					<Image
+						src={acerca2Img}
+						alt="Compromiso con la Calidad - IMPORT-MAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Compromiso con la Calidad</h3>
+					<p>
+						En IMPORT-MAX, nos comprometemos a ofrecer sólo los mejores
+						vehículos industriales. Cada máquina es inspeccionada minuciosamente
+						para garantizar su rendimiento y durabilidad.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
 	<section class="import-section">
 		<div class="container">
 			<h2 class="section-title">
@@ -138,41 +176,9 @@ const pasos: Paso[] = [
 		</div>
 	</section>
 
-	<section class="about-section">
+	<section class="examples-section">
 		<div class="container">
-			<h2 class="about-title">Acerca de IMPORT-MAX</h2>
-
-			<div class="about-grid">
-				<article class="about-item">
-					<Image
-						src={acerca1Img}
-						alt="Nuestra Historia - IMPORTMAX"
-						class="about-image"
-						loading="lazy"
-					/>
-					<h3>Nuestra Historia</h3>
-					<p>
-						IMPORTMAX se fundó con la misión de conectar las necesidades de
-						nuestros clientes locales, y las ofertas globales de todo tipo de
-						maquinaria de última tecnología, a costos convenientes.
-					</p>
-				</article>
-
-				<article class="about-item">
-					<Image
-						src={acerca2Img}
-						alt="Compromiso con la Calidad - IMPORT-MAX"
-						class="about-image"
-						loading="lazy"
-					/>
-					<h3>Compromiso con la Calidad</h3>
-					<p>
-						En IMPORT-MAX, nos comprometemos a ofrecer sólo los mejores
-						vehículos industriales. Cada máquina es inspeccionada minuciosamente
-						para garantizar su rendimiento y durabilidad.
-					</p>
-				</article>
-			</div>
+			<h2 class="examples-title">Algunos ejemplos de nuestras operaciones:</h2>
 		</div>
 	</section>
 
@@ -329,6 +335,17 @@ const pasos: Paso[] = [
 
 	.steps-list p:last-child {
 		margin-bottom: 0;
+	}
+
+	/* Sección Algunos ejemplos de nuestras operaciones */
+	.examples-section {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.examples-title {
+		color: var(--color-h2);
+		margin-bottom: var(--space-lg);
 	}
 
 	/* Sección Acerca de IMPORT-MAX */
