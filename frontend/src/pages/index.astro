@@ -153,7 +153,7 @@ const pasos: Paso[] = [
 					</p>
 				</div>
 
-				<div class="intro-media">
+				<div class="intro-media-1">
 					<Image
 						src={pasosPreviosImg}
 						alt="Maquinaria agrícola para importación"
@@ -161,9 +161,37 @@ const pasos: Paso[] = [
 					/>
 				</div>
 
-				<ol class="steps-list">
+				<ol class="steps-list steps-part-1">
 					{
-						pasos.map((paso) => (
+						pasos.slice(0, 4).map((paso) => (
+							<li>
+								<h3>{paso.titulo}</h3>
+								{paso.parrafos.map((texto) => (
+									<p>{texto}</p>
+								))}
+							</li>
+						))
+					}
+				</ol>
+
+				<div class="intro-media-2">
+					{/*
+						Guardá la segunda imagen en src/assets/inicio/ y reemplazá este div por:
+						<Image
+							src={segundaImg}
+							alt="Descripción breve de la imagen"
+							class="intro-image"
+							loading="lazy"
+						/>
+					*/}
+					<div class="image-placeholder" aria-hidden="true">
+						<span>Espacio para imagen</span>
+					</div>
+				</div>
+
+				<ol class="steps-list steps-part-2" start="5">
+					{
+						pasos.slice(4).map((paso) => (
 							<li>
 								<h3>{paso.titulo}</h3>
 								{paso.parrafos.map((texto) => (
@@ -284,15 +312,17 @@ const pasos: Paso[] = [
 		margin-bottom: var(--space-lg);
 	}
 
-	/* Mobile: título -> pasos previos -> imagen -> lista 1..10 */
+	/* Mobile: pasos previos -> imagen 1 -> pasos 1..4 -> imagen 2 -> pasos 5..10 */
 	.import-layout {
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: var(--space-lg);
 		grid-template-areas:
 			'intro'
-			'media'
-			'steps';
+			'media-1'
+			'steps-1'
+			'media-2'
+			'steps-2';
 	}
 
 	.intro-content {
@@ -307,8 +337,12 @@ const pasos: Paso[] = [
 		margin-bottom: 0;
 	}
 
-	.intro-media {
-		grid-area: media;
+	.intro-media-1 {
+		grid-area: media-1;
+	}
+
+	.intro-media-2 {
+		grid-area: media-2;
 	}
 
 	.intro-image {
@@ -316,14 +350,34 @@ const pasos: Paso[] = [
 		height: auto;
 	}
 
+	.image-placeholder {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		padding: var(--space-sm);
+		text-align: center;
+		background-color: var(--color-surface);
+		border: 2px dashed var(--color-border);
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
 	.steps-list {
-		grid-area: steps;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-lg);
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+
+	.steps-part-1 {
+		grid-area: steps-1;
+	}
+
+	.steps-part-2 {
+		grid-area: steps-2;
 	}
 
 	.steps-list h3 {
@@ -503,13 +557,14 @@ const pasos: Paso[] = [
 
 		.import-layout {
 			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
+			grid-template-rows: auto auto 1fr;
 			column-gap: var(--space-xl);
 			row-gap: var(--space-lg);
 			align-items: start;
 			grid-template-areas:
-				'intro media'
-				'steps media';
+				'intro media-1'
+				'steps-1 media-1'
+				'steps-2 media-2';
 		}
 
 		.about-grid {
