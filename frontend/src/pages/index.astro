@@ -1,26 +1,511 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import landingImg from '../assets/inicio/landing.jpeg';
+import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
+import acerca1Img from '../assets/inicio/acerca-de-nosotros-1.jpg';
+import acerca2Img from '../assets/inicio/acerca-de-nosotros-2.jpg';
+import comunicateImg from '../assets/inicio/comunicate-con-nosotros.jpg';
+
+// Reemplazá estos datos con el número de WhatsApp (código de país + número, sin + ni espacios) y el correo real:
+const WHATSAPP_URL =
+	'https://wa.me/5490000000000?text=Hola%2C%20quisiera%20hacer%20una%20consulta.';
+const EMAIL_URL = 'mailto:contacto@importmax.com.ar';
+
+interface Paso {
+	titulo: string;
+	parrafos: string[];
+}
+
+const pasos: Paso[] = [
+	{
+		titulo: '🔍 1. Identificación del proveedor',
+		parrafos: [
+			'Selección de un vendedor confiable con equipo en buen estado y buen precio.',
+		],
+	},
+	{
+		titulo: '🔧 2. Inspección técnica previa',
+		parrafos: [
+			'Verificación técnica en origen por técnicos oficiales de cada marca.',
+		],
+	},
+	{
+		titulo: '📑 3. Registro como importador',
+		parrafos: [
+			'Inscripción del cliente final como Importador en la Aduana Argentina. (si el cliente final no es importador, este trámite tiene un costo de USD290 + IVA).',
+			'Esta inscripción debe estar lista antes que la carga llegue al puerto.',
+		],
+	},
+	{
+		titulo: '🧾 4. Compra directa',
+		parrafos: [
+			'Adquisición a nombre del usuario final argentino con emisión de factura (invoice) apta para exportación desde el país de origen. Transferencia de fondos de modo seguro directo al vendedor sin intermediarios de ningún tipo.',
+		],
+	},
+	{
+		titulo: '🚚 5. Logística interna en EE.UU',
+		parrafos: [
+			'Coordinación de traslado desde el predio del vendedor al puerto.',
+		],
+	},
+	{
+		titulo: '🌿 6. Documentación fitosanitaria',
+		parrafos: [
+			'Desinfección de la maquinaria y solicitud del certificado exigido por SENASA.',
+		],
+	},
+	{
+		titulo: '⚓ 7. Embarque internacional',
+		parrafos: ['Coordinación del embarque hacia Argentina.'],
+	},
+	{
+		titulo: '🛬 8. Recepción en puerto argentino',
+		parrafos: ['Supervisión de descarga y verificación de equipo.'],
+	},
+	{
+		titulo: '💰 9. Nacionalización',
+		parrafos: [
+			'Pago de flete, seguro, derechos e impuestos, cumplimiento de controles aduaneros y fitosanitarios. Patentamiento (en caso que corresponda).',
+		],
+	},
+	{
+		titulo: '🚜 10. Entrega final',
+		parrafos: ['Despacho o retiro del puerto por parte del usuario final.'],
+	},
+];
 ---
 
-<BaseLayout title="Inicio | Importmax AR" description="Bienvenido a Importmax AR.">
+<BaseLayout
+	title="Inicio | Importmax"
+	description="Importación por cuenta y orden del cliente final."
+	transparentHeader
+>
 	<section class="hero">
+		<Image
+			src={landingImg}
+			alt=""
+			class="hero-bg"
+			loading="eager"
+		/>
+		<div class="hero-overlay" aria-hidden="true"></div>
+		<div class="container hero-content">
+			<h1>
+				SERVICIO DE IMPORTACION
+				<br />
+				PUERTA A PUERTA
+			</h1>
+		</div>
+	</section>
+
+	<section class="import-section">
 		<div class="container">
-			<h1>Importmax AR</h1>
-			<p>Estructura base lista para comenzar a construir las secciones y páginas del sitio.</p>
+			<h2 class="section-title">
+				Importación “por cuenta y orden del cliente final”
+			</h2>
+
+			<div class="import-layout">
+				<div class="intro-content">
+					<h3>Pasos previos</h3>
+					<p>
+						Identifica una maquinaria de tu interés o expresanos tu necesidad, y
+						contactate con nosotros para poder ofrecerte un equipo y una
+						estimación de su costo de importación. (80 USD+IVA).
+					</p>
+				</div>
+
+				<div class="intro-media">
+					<Image
+						src={pasosPreviosImg}
+						alt="Maquinaria agrícola para importación"
+						class="intro-image"
+					/>
+				</div>
+
+				<ol class="steps-list">
+					{
+						pasos.map((paso) => (
+							<li>
+								<h3>{paso.titulo}</h3>
+								{paso.parrafos.map((texto) => (
+									<p>{texto}</p>
+								))}
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section">
+		<div class="container">
+			<h2 class="about-title">Acerca de IMPORT-MAX</h2>
+
+			<div class="about-grid">
+				<article class="about-item">
+					<Image
+						src={acerca1Img}
+						alt="Nuestra Historia - IMPORTMAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Nuestra Historia</h3>
+					<p>
+						IMPORTMAX se fundó con la misión de conectar las necesidades de
+						nuestros clientes locales, y las ofertas globales de todo tipo de
+						maquinaria de última tecnología, a costos convenientes.
+					</p>
+				</article>
+
+				<article class="about-item">
+					<Image
+						src={acerca2Img}
+						alt="Compromiso con la Calidad - IMPORT-MAX"
+						class="about-image"
+						loading="lazy"
+					/>
+					<h3>Compromiso con la Calidad</h3>
+					<p>
+						En IMPORT-MAX, nos comprometemos a ofrecer sólo los mejores
+						vehículos industriales. Cada máquina es inspeccionada minuciosamente
+						para garantizar su rendimiento y durabilidad.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="contact-cta">
+		<Image
+			src={comunicateImg}
+			alt=""
+			class="contact-bg"
+			loading="lazy"
+		/>
+		<div class="contact-overlay" aria-hidden="true"></div>
+		<div class="container contact-content">
+			<h2 class="contact-title">Comunicate con nosotros</h2>
+
+			<div class="contact-box">
+				<p class="contact-message">
+					¡Nos encanta conversar con nuestros clientes, así que envíanos tus
+					dudas y con gusto responderemos!
+				</p>
+
+				<div class="contact-actions">
+					<a
+						href={WHATSAPP_URL}
+						class="btn btn-primary"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+							/>
+						</svg>
+						Conversa con nosotros
+					</a>
+					<a href={EMAIL_URL} class="btn btn-secondary">Envianos un correo</a>
+				</div>
+			</div>
 		</div>
 	</section>
 </BaseLayout>
 
 <style>
+	/* Hero con imagen de fondo y degradado oscuro */
 	.hero {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-height: 100svh;
+		overflow: hidden;
 		background-color: var(--color-h3);
-		padding-block: var(--space-xl);
 	}
 
-	.hero p {
-		max-width: 60ch;
-		color: rgba(255, 255, 255, 0.85);
-		font-size: var(--text-lg);
+	.hero-bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.hero-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to bottom,
+			rgba(0, 0, 0, 0.35),
+			rgba(0, 0, 0, 0.65)
+		);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 1;
+		padding-top: 9.5rem;
+		padding-bottom: var(--space-xl);
+		text-align: center;
+	}
+
+	.hero-content h1 {
+		color: var(--color-h1);
 		margin-bottom: 0;
+		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+	}
+
+	.import-section {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.section-title {
+		color: var(--color-h2);
+		font-size: var(--text-xl);
+		margin-bottom: var(--space-lg);
+	}
+
+	/* Mobile: título -> pasos previos -> imagen -> lista 1..10 */
+	.import-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-lg);
+		grid-template-areas:
+			'intro'
+			'media'
+			'steps';
+	}
+
+	.intro-content {
+		grid-area: intro;
+	}
+
+	.intro-content h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.intro-content p {
+		margin-bottom: 0;
+	}
+
+	.intro-media {
+		grid-area: media;
+	}
+
+	.intro-image {
+		width: 100%;
+		height: auto;
+	}
+
+	.steps-list {
+		grid-area: steps;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-lg);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.steps-list h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.steps-list p {
+		margin-bottom: var(--space-sm);
+		padding-left: var(--space-lg);
+	}
+
+	.steps-list p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Sección Acerca de IMPORT-MAX */
+	.about-section {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.about-title {
+		color: var(--color-h2);
+		margin-bottom: var(--space-lg);
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-xl);
+	}
+
+	.about-item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.about-image {
+		width: 100%;
+		height: auto;
+		margin-bottom: var(--space-md);
+	}
+
+	.about-item h3 {
+		width: 92%;
+		margin-inline: auto;
+		margin-bottom: var(--space-xs);
+	}
+
+	.about-item p {
+		width: 92%;
+		margin-inline: auto;
+		margin-bottom: 0;
+	}
+
+	/* Sección Comunicate con nosotros */
+	.contact-cta {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-height: clamp(20rem, 45svh, 30rem);
+		overflow: hidden;
+		background-color: var(--color-h3);
+	}
+
+	.contact-bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.contact-overlay {
+		position: absolute;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.3);
+	}
+
+	.contact-content {
+		position: relative;
+		z-index: 1;
+		padding-block: var(--space-xl);
+		text-align: center;
+	}
+
+	.contact-title {
+		color: var(--color-h1);
+		text-align: center;
+		margin-bottom: var(--space-lg);
+		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+	}
+
+	.contact-box {
+		background-color: var(--color-bg);
+		border-radius: var(--radius-md);
+		padding: var(--space-lg);
+		max-width: 44rem;
+		margin-inline: auto;
+	}
+
+	.contact-message {
+		color: var(--color-h3);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		text-align: center;
+		margin-bottom: var(--space-lg);
+	}
+
+	.contact-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-md);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 100%;
+		max-width: 20rem;
+		padding: 0.875rem 1.5rem;
+		font-weight: 600;
+		font-size: var(--text-base);
+		text-decoration: none;
+		text-align: center;
+		border-radius: var(--radius-sm);
+		transition: background-color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.btn svg {
+		flex-shrink: 0;
+	}
+
+	.btn-primary {
+		background-color: var(--color-primary);
+		color: var(--color-h1);
+		border: 2px solid var(--color-primary);
+	}
+
+	.btn-primary:hover {
+		background-color: var(--color-primary-hover);
+		border-color: var(--color-primary-hover);
+		color: var(--color-h1);
+	}
+
+	.btn-secondary {
+		background-color: transparent;
+		color: var(--color-h3);
+		border: 2px solid var(--color-h3);
+	}
+
+	.btn-secondary:hover {
+		background-color: var(--color-surface);
+		color: var(--color-h3);
+	}
+
+	/* PC: texto y lista a la izquierda sin escalonar, imagen estática al lateral */
+	@media (min-width: 48rem) {
+		.hero-content {
+			padding-top: 11rem;
+		}
+
+		.import-layout {
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--space-xl);
+			row-gap: var(--space-lg);
+			align-items: start;
+			grid-template-areas:
+				'intro media'
+				'steps media';
+		}
+
+		.about-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-xl);
+		}
+
+		.contact-actions {
+			flex-direction: row;
+			justify-content: center;
+		}
+
+		.btn {
+			width: auto;
+			max-width: none;
+		}
 	}
 </style>

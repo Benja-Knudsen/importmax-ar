@@ -1,41 +1,52 @@
 ---
+import { Image } from 'astro:assets';
+import logoImportmax from '../assets/logo-importmax.png';
+
+interface Props {
+	transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+
 interface NavItem {
 	label: string;
 	href: string;
 }
 
 // Agregá aquí las nuevas rutas a medida que crees páginas en src/pages/
-const navItems: NavItem[] = [
-	{ label: 'Inicio', href: '/' },
-];
+const navItems: NavItem[] = [];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { transparent }]}>
 	<div class="container header-inner">
-		<a class="brand" href="/">Importmax AR</a>
+		<a class="brand" href="/">
+			<Image src={logoImportmax} alt="Importmax" class="brand-logo" />
+		</a>
 
-		<nav aria-label="Navegación principal">
-			<ul class="nav-list">
-				{
-					navItems.map((item) => {
-						const isActive = currentPath === item.href;
-						return (
-							<li>
-								<a
-									class:list={['nav-link', { active: isActive }]}
-									href={item.href}
-									aria-current={isActive ? 'page' : undefined}
-								>
-									{item.label}
-								</a>
-							</li>
-						);
-					})
-				}
-			</ul>
-		</nav>
+		{
+			navItems.length > 0 && (
+				<nav aria-label="Navegación principal">
+					<ul class="nav-list">
+						{navItems.map((item) => {
+							const isActive = currentPath === item.href;
+							return (
+								<li>
+									<a
+										class:list={['nav-link', { active: isActive }]}
+										href={item.href}
+										aria-current={isActive ? 'page' : undefined}
+									>
+										{item.label}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</nav>
+			)
+		}
 	</div>
 </header>
 
@@ -45,23 +56,49 @@ const currentPath = Astro.url.pathname;
 		background-color: var(--color-bg);
 	}
 
+	.site-header.transparent {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 10;
+		border-bottom: none;
+		background-color: transparent;
+	}
+
+	.site-header.transparent .nav-link {
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.site-header.transparent .nav-link:hover,
+	.site-header.transparent .nav-link.active {
+		color: var(--color-h1);
+	}
+
 	.header-inner {
 		display: flex;
 		flex-direction: column;
+		align-items: center;
 		gap: var(--space-sm);
-		padding-block: var(--space-md);
+		padding-top: var(--space-xl);
+		padding-bottom: var(--space-md);
 	}
 
 	.brand {
-		font-size: var(--text-lg);
-		font-weight: 700;
-		color: var(--color-h3);
+		display: inline-flex;
+		align-items: center;
 		text-decoration: none;
+	}
+
+	.brand-logo {
+		height: 4.5rem;
+		width: auto;
 	}
 
 	.nav-list {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: var(--space-sm) var(--space-md);
 		list-style: none;
 		margin: 0;
@@ -87,9 +124,11 @@ const currentPath = Astro.url.pathname;
 
 	@media (min-width: 48rem) {
 		.header-inner {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
+			padding-top: 3rem;
+		}
+
+		.brand-logo {
+			height: 6rem;
 		}
 	}
 </style>
