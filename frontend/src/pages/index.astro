@@ -1,8 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ImportProcess from '../components/ImportProcess.astro';
 import OperationsTabs from '../components/OperationsTabs.astro';
+import Contact from '../components/Contact.astro';
 import { Image } from 'astro:assets';
-import landingImg from '../assets/inicio/landing.jpeg';
 import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
 import acerca1Img from '../assets/inicio/acerca-de-nosotros-1.jpg';
 import acerca2Img from '../assets/inicio/acerca-de-nosotros-2.jpg';
@@ -77,27 +80,16 @@ const pasos: Paso[] = [
 ];
 ---
 
-<BaseLayout
+<Layout
 	title="Inicio | Importmax"
 	description="Importación por cuenta y orden del cliente final."
 	transparentHeader
 >
-	<section class="hero">
-		<Image
-			src={landingImg}
-			alt=""
-			class="hero-bg"
-			loading="eager"
-		/>
-		<div class="hero-overlay" aria-hidden="true"></div>
-		<div class="container hero-content">
-			<h1>
-				SERVICIO DE IMPORTACION
-				<br />
-				PUERTA A PUERTA
-			</h1>
-		</div>
-	</section>
+	<Hero />
+	<AboutSection />
+	<ImportProcess />
+	<OperationsTabs />
+	<Contact />
 
 	<section class="about-section">
 		<div class="container">
@@ -255,52 +247,9 @@ const pasos: Paso[] = [
 			</div>
 		</div>
 	</section>
-</BaseLayout>
+</Layout>
 
 <style>
-	/* Hero con imagen de fondo y degradado oscuro */
-	.hero {
-		position: relative;
-		display: grid;
-		align-items: center;
-		min-height: 100svh;
-		overflow: hidden;
-		background-color: var(--color-dark-surface);
-	}
-
-	.hero-bg {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-	}
-
-	.hero-overlay {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			to bottom,
-			rgba(0, 0, 0, 0.35),
-			rgba(0, 0, 0, 0.65)
-		);
-	}
-
-	.hero-content {
-		position: relative;
-		z-index: 1;
-		padding-top: 9.5rem;
-		padding-bottom: var(--space-xl);
-		text-align: center;
-	}
-
-	.hero-content h1 {
-		color: var(--color-h1);
-		margin-bottom: 0;
-		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-	}
-
 	.import-section {
 		padding-block: var(--space-xl);
 		background-color: var(--color-bg);
@@ -551,10 +500,6 @@ const pasos: Paso[] = [
 
 	/* PC: texto y lista a la izquierda sin escalonar, imagen estática al lateral */
 	@media (min-width: 48rem) {
-		.hero-content {
-			padding-top: 11rem;
-		}
-
 		.import-layout {
 			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr;
