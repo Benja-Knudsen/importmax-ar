@@ -23,14 +23,7 @@ const { title, class: className } = Astro.props;
 	}
 
 	.section-card {
-		/* Reasigna las variables dentro de la tarjeta para que cualquier componente hijo
-		   (incluido OperationsTabs) mantenga buen contraste sobre #2f393a en modo claro y oscuro */
 		--color-bg: var(--color-card-bg);
-		--color-surface: rgba(255, 255, 255, 0.08);
-		--color-border: rgba(255, 255, 255, 0.2);
-		--color-h3: #ffffff;
-		--color-text: rgba(255, 255, 255, 0.88);
-		--color-text-muted: rgba(255, 255, 255, 0.72);
 
 		background-color: var(--color-card-bg);
 		color: var(--color-text);

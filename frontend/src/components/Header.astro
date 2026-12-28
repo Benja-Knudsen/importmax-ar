@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoImportmax from '../assets/logo-importmax.png';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
 	transparent?: boolean;
@@ -20,6 +21,10 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class:list={['site-header', { transparent }]}>
+	<div class="header-toggle">
+		<ThemeToggle />
+	</div>
+
 	<div class="container header-inner">
 		<a class="brand" href="/">
 			<Image src={logoImportmax} alt="Importmax" class="brand-logo" />
@@ -52,8 +57,16 @@ const currentPath = Astro.url.pathname;
 
 <style>
 	.site-header {
+		position: relative;
 		border-bottom: 1px solid var(--color-border);
 		background-color: var(--color-bg);
+	}
+
+	.header-toggle {
+		position: absolute;
+		top: var(--space-lg);
+		right: var(--space-lg);
+		z-index: 20;
 	}
 
 	.site-header.transparent {
@@ -73,6 +86,23 @@ const currentPath = Astro.url.pathname;
 	.site-header.transparent .nav-link:hover,
 	.site-header.transparent .nav-link.active {
 		color: var(--color-h1);
+	}
+
+	.site-header.transparent :global(.theme-toggle) {
+		color: var(--color-h1);
+	}
+
+	.site-header.transparent :global(.toggle-icon) {
+		filter: invert(1);
+	}
+
+	.site-header.transparent :global(.toggle-track) {
+		background-color: rgba(255, 255, 255, 0.22);
+		border-color: rgba(255, 255, 255, 0.45);
+	}
+
+	.site-header.transparent :global(.toggle-thumb) {
+		background-color: #ffffff;
 	}
 
 	.header-inner {
@@ -123,6 +153,11 @@ const currentPath = Astro.url.pathname;
 	}
 
 	@media (min-width: 48rem) {
+		.header-toggle {
+			top: var(--space-xl);
+			right: var(--space-xl);
+		}
+
 		.header-inner {
 			padding-top: 3rem;
 		}
