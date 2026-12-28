@@ -1,0 +1,51 @@
+---
+interface Props {
+	title?: string;
+	class?: string;
+}
+
+const { title, class: className } = Astro.props;
+---
+
+<section class:list={['section-card-wrapper', className]}>
+	<div class="container">
+		<div class="section-card">
+			{title && <h2 class="section-card-title">{title}</h2>}
+			<slot />
+		</div>
+	</div>
+</section>
+
+<style>
+	.section-card-wrapper {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.section-card {
+		/* Reasigna las variables dentro de la tarjeta para que cualquier componente hijo
+		   (incluido OperationsTabs) mantenga buen contraste sobre #2f393a en modo claro y oscuro */
+		--color-bg: var(--color-card-bg);
+		--color-surface: rgba(255, 255, 255, 0.08);
+		--color-border: rgba(255, 255, 255, 0.2);
+		--color-h3: #ffffff;
+		--color-text: rgba(255, 255, 255, 0.88);
+		--color-text-muted: rgba(255, 255, 255, 0.72);
+
+		background-color: var(--color-card-bg);
+		color: var(--color-text);
+		border-radius: var(--radius-md);
+		padding: var(--space-lg);
+	}
+
+	.section-card-title {
+		color: var(--color-h2);
+		margin-bottom: var(--space-lg);
+	}
+
+	@media (min-width: 48rem) {
+		.section-card {
+			padding: var(--space-xl);
+		}
+	}
+</style>

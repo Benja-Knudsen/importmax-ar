@@ -1,23 +1,8 @@
 ---
-import OperationsTabs from '../components/OperationsTabs.astro';
+import SectionCard from './SectionCard.astro';
+import OperationsTabs from './OperationsTabs.astro';
 ---
 
-<section class="examples-section">
-    <div class="container">
-        <h2 class="examples-title">Algunos ejemplos de nuestras operaciones:</h2>
-        <OperationsTabs />
-    </div>
-</section>
-
-<style>
-    /* Sección Algunos ejemplos de nuestras operaciones */
-	.examples-section {
-		padding-block: var(--space-xl);
-		background-color: var(--color-bg);
-	}
-
-	.examples-title {
-		color: var(--color-h2);
-		margin-bottom: var(--space-lg);
-	}
-</style>
+<SectionCard title="Algunos ejemplos de nuestras operaciones:">
+	<OperationsTabs />
+</SectionCard>
