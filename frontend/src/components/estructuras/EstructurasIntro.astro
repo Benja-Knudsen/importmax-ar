@@ -1,11 +1,35 @@
 ---
-import EstructurasMediaText from './MediaText.astro';
+import MediaText, { type MediaTextItem } from './MediaText.astro';
+import estructuras1 from '../../assets/estructuras-de-rapido-montaje/estructuras-1.avif';
+import estructuras2 from '../../assets/estructuras-de-rapido-montaje/estructuras-2.avif';
+import estructuras3 from '../../assets/estructuras-de-rapido-montaje/estructuras-3.avif';
+
+const tiposEstructuras: MediaTextItem[] = [
+	{
+		titulo: 'Estructuras de Cubierta Flexible',
+		texto: 'Estructuras de acero galvanizado recubiertas con membranas tensionadas de polietileno o vinilo arquitectónico. Permiten el paso de luz natural difusa y ofrecen máxima versatilidad para soluciones permanentes o reubicables.',
+		imagen: estructuras1,
+		imagenAlt: 'Imagen de estructura de cubierta flexible',
+	},
+	{
+		titulo: 'Estructuras Metálicas',
+		texto: 'Naves industriales tradicionales de acero estructural (conformadas en frío) con cerramientos completos de chapa de acero Grado 80 (calibres 24 o 26). Ideales para aislamiento térmico rígido y estética corporativa tradicional.',
+		imagen: estructuras2,
+		imagenAlt: 'Imagen de estructura metálicas',
+	},
+	{
+		titulo: 'Estructuras Híbridas',
+		texto: 'Combinan paredes laterales rígidas de acero (con posibilidad de ventanas y puertas convencionales) junto con un techo de cubierta flexible, logrando la robustez perimetral del metal con la iluminación natural superior de la lona.',
+		imagen: estructuras3,
+		imagenAlt: 'Imagen de estructura híbridas',
+	},
+];
 ---
 
 <section class="estructuras-intro">
 	<div class="container">
 		<h1 class="estructuras-title">Estructuras de Rápido Montaje</h1>
-		<EstructurasMediaText />
+		<MediaText items={tiposEstructuras} />
 	</div>
 </section>
 
@@ -13,7 +37,7 @@ import EstructurasMediaText from './MediaText.astro';
 	.estructuras-intro {
 		/* Respeta la altura del header fijo (48px) */
 		padding-top: calc(48px + var(--space-xl));
-		padding-bottom: var(--space-xl);
+		padding-bottom: 4rem;
 		background-color: var(--color-bg);
 	}
 
