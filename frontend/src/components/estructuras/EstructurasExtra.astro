@@ -44,13 +44,15 @@ import medidas2 from '../../assets/estructuras-de-rapido-montaje/estructuras-med
 	.medidas-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: var(--space-lg);
-		align-items: center;
+		gap: 0;
+		align-items: stretch;
 	}
 
 	.medidas-image {
 		width: 100%;
-		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: center;
 	}
 
 	@media (min-width: 48rem) {
