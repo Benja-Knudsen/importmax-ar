@@ -1,45 +1,290 @@
 ---
+import SectionCard from '../SectionCard.astro';
+import fondoTarjeta from '../../assets/estructuras-de-rapido-montaje/fondo-tarjeta.avif';
 ---
 
-<section class="estructuras-tabla">
-	<div class="container">
-		<div class="table-scroll">
-			<!-- Pegá aquí el código HTML de tu tabla -->
-			<p class="table-placeholder">Espacio para la tabla HTML.</p>
+<div class="tabla-section-bg">
+	<img
+		src={fondoTarjeta.src}
+		alt=""
+		width={fondoTarjeta.width}
+		height={fondoTarjeta.height}
+		class="tabla-bg-img"
+		loading="lazy"
+		decoding="async"
+		aria-hidden="true"
+	/>
+	<SectionCard class="tabla-card">
+		<h3 class="tabla-subtitle">
+			Nuestro catálogo se divide según la geometría del techo (perfiles) y la
+			aplicación
+		</h3>
+
+		<div class="table-wrap">
+			<table class="profiles-table">
+				<thead>
+					<tr>
+						<th>Modelo / Perfil</th>
+						<th>Características Estructurales</th>
+						<th>Usos Principales</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td data-label="Modelo / Perfil">Redondo y HD Freestanding</td>
+						<td data-label="Características Estructurales">
+							Perfil curvo clásico tipo arco. Anchos estándar de 25' a 83' (7,8
+							a 25 mts.), y a medida, sin columnas.
+						</td>
+						<td data-label="Usos Principales">
+							Almacenamiento a granel, sal/arena, hangares, agricultura y
+							picaderos.
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Modelo / Perfil">Gable HD abierta o cerrada</td>
+						<td data-label="Características Estructurales">
+							Paredes laterales rectas y techo a dos aguas. Maximiza la altura
+							útil en los bordes.
+						</td>
+						<td data-label="Usos Principales">
+							Depósitos logísticos, talleres, complejos deportivos y
+							manufactura.
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Modelo / Perfil">Acceso lateral Full</td>
+						<td data-label="Características Estructurales">
+							Diseño con uno de sus laterales abierto para acceso directo sin
+							maniobras complejas.
+						</td>
+						<td data-label="Usos Principales">
+							Acopio de áridos, mulch, maquinaria pesada y bahías de carga
+							rápida.
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Modelo / Perfil">Sobre Container y Econoline</td>
+						<td data-label="Características Estructurales">
+							Diseñados para montarse directamente sobre contenedores marítimos
+							(estándar o <em>High Cube</em>) sin soldaduras.
+						</td>
+						<td data-label="Usos Principales">
+							Obradores mineros, construcción, almacenamiento móvil y talleres
+							en campo.
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Modelo / Perfil">Pabellón &amp; Bajo Perfil</td>
+						<td data-label="Características Estructurales">
+							Estructuras abiertas (tipo quincho industrial) o de baja pendiente
+							para zonas con restricciones de altura.
+						</td>
+						<td data-label="Usos Principales">
+							Áreas de trabajo al aire libre, cubiertas de maquinaria y ganado.
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Modelo / Perfil">Grandes luces</td>
+						<td data-label="Características Estructurales">
+							Utiliza vigas de alma llena (Grado 55) en lugar de reticulados,
+							para luces extremas de hasta 300' (91 mts.) de ancho.
+						</td>
+						<td data-label="Usos Principales">
+							Hangares de aviación comercial, estadios cubiertos y grandes
+							centros logísticos.
+						</td>
+					</tr>
+				</tbody>
+			</table>
 		</div>
-	</div>
-</section>
+	</SectionCard>
+</div>
 
 <style>
-	.estructuras-tabla {
-		padding-block: var(--space-xl);
-		background-color: var(--color-bg);
+	.tabla-section-bg {
+		position: relative;
+		overflow: hidden;
+		background-color: var(--color-dark-surface);
 	}
 
-	.table-scroll {
+	.tabla-bg-img {
+		position: absolute;
+		inset: 0;
 		width: 100%;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		z-index: 0;
 	}
 
-	.table-placeholder {
-		padding: var(--space-lg);
+	.tabla-section-bg :global(.tabla-card) {
+		position: relative;
+		z-index: 1;
+		background-color: transparent;
+		padding-block: var(--space-lg);
+	}
+
+	/* Tarjeta sólida (sin transparencia), más compacta y con menor margen alrededor de la tabla */
+	.tabla-section-bg :global(.tabla-card .section-card) {
+		background-color: var(--color-card-bg-solid);
+		max-width: 58rem;
+		margin-inline: auto;
+		padding: var(--space-sm);
+	}
+
+	.table-wrap {
+		width: 100%;
+	}
+
+	.tabla-subtitle {
 		text-align: center;
-		background-color: var(--color-surface);
-		border: 2px dashed var(--color-border);
-		color: var(--color-text-muted);
+		margin-bottom: var(--space-md);
+	}
+
+	.profiles-table {
+		width: 100%;
+		border-collapse: collapse;
+		color: var(--color-text);
+		font-size: var(--text-sm);
+		line-height: 1.45;
+	}
+
+	/* Móvil: cada fila se apila como bloque legible, sin scroll horizontal */
+	.profiles-table thead {
+		display: none;
+	}
+
+	.profiles-table tbody,
+	.profiles-table tr,
+	.profiles-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.profiles-table tr {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		margin-bottom: var(--space-sm);
+	}
+
+	.profiles-table tr:last-child {
 		margin-bottom: 0;
 	}
 
-	.table-scroll :global(table) {
-		width: 100%;
-		border-collapse: collapse;
+	.profiles-table th,
+	.profiles-table td {
+		background-color: #fff9f3;
+		padding: 0.5rem 0.75rem;
+		vertical-align: middle;
 	}
 
-	.table-scroll :global(th),
-	.table-scroll :global(td) {
-		padding: var(--space-sm) var(--space-md);
-		border: 1px solid var(--color-border);
+	.profiles-table td {
+		border-bottom: 1px solid var(--color-border);
 		text-align: left;
+	}
+
+	.profiles-table td:last-child {
+		border-bottom: none;
+	}
+
+	.profiles-table td:first-child {
+		font-weight: 700;
+		color: var(--color-h3);
+		background-color: var(--color-surface);
+		text-align: left;
+	}
+
+	.profiles-table td:not(:first-child)::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		color: var(--color-h2);
+		margin-bottom: 0.15rem;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .profiles-table td {
+			background-color: #181818;
+		}
+		:global(:root:not([data-theme='light'])) .profiles-table td:first-child,
+		:global(:root:not([data-theme='light'])) .profiles-table thead th {
+			background-color: var(--color-surface);
+		}
+	}
+
+	:global(:root[data-theme='dark']) .profiles-table td {
+		background-color: #181818;
+	}
+	:global(:root[data-theme='dark']) .profiles-table td:first-child,
+	:global(:root[data-theme='dark']) .profiles-table thead th {
+		background-color: var(--color-surface);
+	}
+
+	/* PC: tabla clásica compacta de 3 columnas */
+	@media (min-width: 48rem) {
+		.tabla-section-bg :global(.tabla-card .section-card) {
+			padding: var(--space-md);
+		}
+
+		.profiles-table thead {
+			display: table-header-group;
+		}
+
+		.profiles-table tbody {
+			display: table-row-group;
+		}
+
+		.profiles-table tr {
+			display: table-row;
+			border: none;
+			border-radius: 0;
+			margin-bottom: 0;
+		}
+
+		.profiles-table th,
+		.profiles-table td {
+			display: table-cell;
+			border: 1px solid var(--color-border);
+			padding: 0.5rem 0.75rem;
+		}
+
+		.profiles-table thead th {
+			color: var(--color-h3);
+			font-weight: 700;
+			text-align: center;
+		}
+
+		.profiles-table td:first-child {
+			text-align: center;
+			background-color: #fff9f3;
+			width: 22%;
+		}
+
+		.profiles-table td:nth-child(2) {
+			width: 42%;
+		}
+
+		.profiles-table td:nth-child(3) {
+			width: 36%;
+		}
+
+		.profiles-table td:not(:first-child)::before {
+			content: none;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:global(:root:not([data-theme='light'])) .profiles-table td:first-child {
+				background-color: #181818;
+			}
+		}
+
+		:global(:root[data-theme='dark']) .profiles-table td:first-child {
+			background-color: #181818;
+		}
 	}
 </style>
