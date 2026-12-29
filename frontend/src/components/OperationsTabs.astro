@@ -401,12 +401,24 @@ const { tabs = defaultTabs } = Astro.props;
 											playsinline
 										/>
 									) : img.src ? (
-										<Image
-											src={img.src}
-											alt={img.alt}
-											class="timeline-image"
-											loading="lazy"
-										/>
+										img.src.format === 'avif' ? (
+											<img
+												src={img.src.src}
+												alt={img.alt}
+												width={img.src.width}
+												height={img.src.height}
+												class="timeline-image"
+												loading="lazy"
+												decoding="async"
+											/>
+										) : (
+											<Image
+												src={img.src}
+												alt={img.alt}
+												class="timeline-image"
+												loading="lazy"
+											/>
+										)
 									) : (
 										<div class="timeline-placeholder" aria-hidden="true">
 											<span>{img.placeholder ?? 'Espacio para imagen'}</span>
@@ -585,13 +597,23 @@ const { tabs = defaultTabs } = Astro.props;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.timeline-media[data-count='3'] > :first-child {
-		grid-column: 1 / -1;
-	}
-
 	.timeline-image {
 		width: 100%;
 		height: auto;
+	}
+
+	/* Proporciones uniformes cuando hay varias imágenes juntas en una misma etapa */
+	.timeline-media[data-count='2'] .timeline-image,
+	.timeline-media[data-count='3'] .timeline-image {
+		height: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.timeline-media[data-count='3'] > :first-child {
+		grid-column: 1 / -1;
+		aspect-ratio: 16 / 9;
 	}
 
 	.timeline-placeholder {

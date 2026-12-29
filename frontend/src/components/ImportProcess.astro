@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.jpg';
+import pasosPreviosImg from '../assets/inicio/pasos-previos-maquinaria.avif';
+import pasosPreviosImg2 from '../assets/inicio/pasos-previos-maquinaria2.avif';
 interface Paso {
 	titulo: string;
 	parrafos: string[];
@@ -103,18 +104,11 @@ const pasos: Paso[] = [
                 </ol>
 
                 <div class="intro-media-2">
-                    {/*
-                        Guardá la segunda imagen en src/assets/inicio/ y reemplazá este div por:
-                        <Image
-                            src={segundaImg}
-                            alt="Descripción breve de la imagen"
-                            class="intro-image"
-                            loading="lazy"
-                        />
-                    */}
-                    <div class="image-placeholder" aria-hidden="true">
-                        <span>Espacio para imagen</span>
-                    </div>
+                    <Image
+                        src={pasosPreviosImg2}
+                        alt="Maquinaria agrícola para importación"
+                        class="intro-image"
+                    />
                 </div>
 
                 <ol class="steps-list steps-part-2" start="5">
