@@ -1,0 +1,61 @@
+---
+import medidas1 from '../../assets/estructuras-de-rapido-montaje/estructuras-medidas-1.avif';
+import medidas2 from '../../assets/estructuras-de-rapido-montaje/estructuras-medidas-2.avif';
+---
+
+<section class="estructuras-extra">
+	<div class="container">
+		<h3 class="estructuras-title">Formatos estructurales</h3>
+
+		<div class="medidas-grid">
+			<img
+				src={medidas1.src}
+				alt="Formatos y medidas estructurales 1"
+				width={medidas1.width}
+				height={medidas1.height}
+				class="medidas-image"
+				loading="lazy"
+				decoding="async"
+			/>
+			<img
+				src={medidas2.src}
+				alt="Formatos y medidas estructurales 2"
+				width={medidas2.width}
+				height={medidas2.height}
+				class="medidas-image"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	.estructuras-extra {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.estructuras-title {
+		margin-bottom: var(--space-lg);
+		text-align: center;
+	}
+
+	.medidas-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-lg);
+		align-items: center;
+	}
+
+	.medidas-image {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 48rem) {
+		.medidas-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>
