@@ -14,7 +14,8 @@
 	--color-primary: #db8300;
 	--color-primary-hover: #b56c00;
 	--color-dark-surface: #1b1b1b;
-	--color-card-bg: #ffe3b993;
+	--color-card-bg: #fdb44593;
+	--color-card-bg-solid: #db8300;
 
 	/* Paleta tipográfica */
 	--color-h1: #ffffff;
@@ -55,6 +56,7 @@
 		--color-primary: #e8921a;
 		--color-primary-hover: #f5a623;
 		--color-card-bg: #222120;
+		--color-card-bg-solid: #222120;
 
 		--color-h1: #ffffff;
 		--color-h2: #e8921a;
@@ -72,6 +74,7 @@
 	--color-primary: #e8921a;
 	--color-primary-hover: #f5a623;
 	--color-card-bg: #222120;
+	--color-card-bg-solid: #222120;
 
 	--color-h1: #ffffff;
 	--color-h2: #e8921a;
