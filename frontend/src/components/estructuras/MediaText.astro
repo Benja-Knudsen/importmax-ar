@@ -1,28 +1,19 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 export interface MediaTextItem {
 	titulo: string;
 	texto: string;
+	imagen?: ImageMetadata;
 	imagenAlt?: string;
 }
 
 interface Props {
-	items?: MediaTextItem[];
+	items: MediaTextItem[];
 }
 
-const defaultItems: MediaTextItem[] = [
-	{
-		titulo: 'Título de ejemplo 1',
-		texto: 'Descripción pendiente para acompañar la primera imagen.',
-		imagenAlt: 'Imagen de estructura de rápido montaje 1',
-	},
-	{
-		titulo: 'Título de ejemplo 2',
-		texto: 'Descripción pendiente para acompañar la segunda imagen.',
-		imagenAlt: 'Imagen de estructura de rápido montaje 2',
-	},
-];
-
-const { items = defaultItems } = Astro.props;
+const { items } = Astro.props;
 ---
 
 <div class="media-text-list">
@@ -30,9 +21,30 @@ const { items = defaultItems } = Astro.props;
 		items.map((item) => (
 			<article class="media-text-row">
 				<div class="media-col">
-					<div class="image-placeholder" aria-hidden="true">
-						<span>Espacio para imagen</span>
-					</div>
+					{item.imagen ? (
+						item.imagen.format === 'avif' ? (
+							<img
+								src={item.imagen.src}
+								alt={item.imagenAlt ?? item.titulo}
+								width={item.imagen.width}
+								height={item.imagen.height}
+								class="media-image"
+								loading="lazy"
+								decoding="async"
+							/>
+						) : (
+							<Image
+								src={item.imagen}
+								alt={item.imagenAlt ?? item.titulo}
+								class="media-image"
+								loading="lazy"
+							/>
+						)
+					) : (
+						<div class="image-placeholder" aria-hidden="true">
+							<span>Espacio para imagen</span>
+						</div>
+					)}
 				</div>
 
 				<div class="text-col">
@@ -56,6 +68,11 @@ const { items = defaultItems } = Astro.props;
 		grid-template-columns: 1fr;
 		gap: var(--space-lg);
 		align-items: center;
+	}
+
+	.media-image {
+		width: 100%;
+		height: auto;
 	}
 
 	.image-placeholder {
