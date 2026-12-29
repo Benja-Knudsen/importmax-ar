@@ -1,0 +1,25 @@
+---
+import EstructurasMediaText from './MediaText.astro';
+---
+
+<section class="estructuras-intro">
+	<div class="container">
+		<h1 class="estructuras-title">Estructuras de Rápido Montaje</h1>
+		<EstructurasMediaText />
+	</div>
+</section>
+
+<style>
+	.estructuras-intro {
+		/* Respeta la altura del header fijo (48px) */
+		padding-top: calc(48px + var(--space-xl));
+		padding-bottom: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.estructuras-title {
+		color: var(--color-h2);
+		text-align: center;
+		margin-bottom: var(--space-xl);
+	}
+</style>
