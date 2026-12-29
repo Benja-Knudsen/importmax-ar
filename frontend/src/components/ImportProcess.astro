@@ -221,15 +221,15 @@ const pasos: Paso[] = [
 
     @media (min-width: 48rem) {
 		.import-layout {
-			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
 			grid-template-rows: auto auto 1fr;
 			column-gap: var(--space-xl);
 			row-gap: var(--space-lg);
 			align-items: start;
 			grid-template-areas:
-				'intro media-1'
-				'steps-1 media-1'
-				'steps-2 media-2';
+				'media-1 intro'
+				'media-1 steps-1'
+				'media-2 steps-2';
 		}
 	}
 </style>
