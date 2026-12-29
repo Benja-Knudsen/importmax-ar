@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import logoImportmax from '../assets/logo-importmax.png';
-import ThemeToggle from './ThemeToggle.astro';
+import headerLogoBlack from '../assets/header/importmax-header-black.png';
+import headerLogoWhite from '../assets/header/importmax-header-white.png';
 
 interface Props {
 	transparent?: boolean;
@@ -14,156 +14,365 @@ interface NavItem {
 	href: string;
 }
 
-// Agregá aquí las nuevas rutas a medida que crees páginas en src/pages/
-const navItems: NavItem[] = [];
+// Agregá aquí las distintas pestañas/rutas a medida que crees páginas en src/pages/
+const navItems: NavItem[] = [
+	{ label: 'Inicio', href: '/' },
+];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class:list={['site-header', { transparent }]}>
-	<div class="header-toggle">
-		<ThemeToggle />
-	</div>
-
-	<div class="container header-inner">
-		<a class="brand" href="/">
-			<Image src={logoImportmax} alt="Importmax" class="brand-logo" />
+<header
+	class:list={['site-header', { 'is-hidden': transparent }]}
+	data-site-header
+	data-reveal-after-hero={transparent ? 'true' : undefined}
+>
+	<div class="header-inner">
+		<a class="header-brand" href="/" aria-label="Importmax - Inicio">
+			<Image
+				src={headerLogoBlack}
+				alt="Importmax"
+				class="header-logo logo-light"
+			/>
+			<Image
+				src={headerLogoWhite}
+				alt="Importmax"
+				class="header-logo logo-dark"
+			/>
 		</a>
 
-		{
-			navItems.length > 0 && (
-				<nav aria-label="Navegación principal">
-					<ul class="nav-list">
-						{navItems.map((item) => {
-							const isActive = currentPath === item.href;
-							return (
-								<li>
-									<a
-										class:list={['nav-link', { active: isActive }]}
-										href={item.href}
-										aria-current={isActive ? 'page' : undefined}
-									>
-										{item.label}
-									</a>
-								</li>
-							);
-						})}
-					</ul>
-				</nav>
-			)
-		}
+		<button
+			type="button"
+			class="menu-btn"
+			data-menu-open
+			aria-label="Abrir menú"
+			aria-expanded="false"
+			aria-controls="site-drawer"
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="22"
+				height="22"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				aria-hidden="true"
+			>
+				<line x1="3" y1="6" x2="21" y2="6"></line>
+				<line x1="3" y1="12" x2="21" y2="12"></line>
+				<line x1="3" y1="18" x2="21" y2="18"></line>
+			</svg>
+		</button>
 	</div>
 </header>
 
+<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+
+<aside
+	id="site-drawer"
+	class="drawer"
+	data-drawer
+	aria-label="Menú de navegación"
+	aria-hidden="true"
+>
+	<div class="drawer-header">
+		<span class="drawer-title">Menú</span>
+		<button
+			type="button"
+			class="menu-btn"
+			data-menu-close
+			aria-label="Cerrar menú"
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="22"
+				height="22"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				aria-hidden="true"
+			>
+				<line x1="18" y1="6" x2="6" y2="18"></line>
+				<line x1="6" y1="6" x2="18" y2="18"></line>
+			</svg>
+		</button>
+	</div>
+
+	<nav aria-label="Navegación principal">
+		<ul class="drawer-nav">
+			{
+				navItems.map((item) => {
+					const isActive = currentPath === item.href;
+					return (
+						<li>
+							<a
+								class:list={['drawer-link', { active: isActive }]}
+								href={item.href}
+								aria-current={isActive ? 'page' : undefined}
+								data-drawer-link
+							>
+								{item.label}
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</nav>
+</aside>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-site-header]');
+	const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+	const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+	const drawer = document.querySelector<HTMLElement>('[data-drawer]');
+	const backdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
+	const drawerLinks = document.querySelectorAll<HTMLAnchorElement>('[data-drawer-link]');
+
+	// Mostrar el header suavemente recién al salir de la sección hero
+	if (header?.dataset.revealAfterHero === 'true') {
+		const hero = document.querySelector<HTMLElement>('.hero');
+
+		if (hero && 'IntersectionObserver' in window) {
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					if (entry.isIntersecting) {
+						header.classList.add('is-hidden');
+					} else {
+						header.classList.remove('is-hidden');
+					}
+				},
+				{ threshold: 0 }
+			);
+			observer.observe(hero);
+		} else {
+			header.classList.remove('is-hidden');
+		}
+	}
+
+	// Menú lateral desplegable
+	function setDrawerOpen(isOpen: boolean) {
+		if (!drawer || !backdrop || !openBtn) return;
+
+		drawer.classList.toggle('is-open', isOpen);
+		backdrop.classList.toggle('is-open', isOpen);
+		drawer.setAttribute('aria-hidden', String(!isOpen));
+		openBtn.setAttribute('aria-expanded', String(isOpen));
+		document.body.style.overflow = isOpen ? 'hidden' : '';
+
+		if (isOpen) {
+			closeBtn?.focus();
+		} else {
+			openBtn.focus();
+		}
+	}
+
+	openBtn?.addEventListener('click', () => setDrawerOpen(true));
+	closeBtn?.addEventListener('click', () => setDrawerOpen(false));
+	backdrop?.addEventListener('click', () => setDrawerOpen(false));
+	drawerLinks.forEach((link) => {
+		link.addEventListener('click', () => setDrawerOpen(false));
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && drawer?.classList.contains('is-open')) {
+			setDrawerOpen(false);
+		}
+	});
+</script>
+
 <style>
+	/* Backdrop blur header fijo de 48px */
 	.site-header {
-		position: relative;
-		border-bottom: 1px solid var(--color-border);
-		background-color: var(--color-bg);
-	}
-
-	.header-toggle {
-		position: absolute;
-		top: var(--space-lg);
-		right: var(--space-lg);
-		z-index: 20;
-	}
-
-	.site-header.transparent {
-		position: absolute;
+		position: fixed;
 		top: 0;
 		left: 0;
 		right: 0;
-		z-index: 10;
-		border-bottom: none;
-		background-color: transparent;
+		z-index: 40;
+		height: 48px;
+		background-color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-bottom: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+		transform: translateY(0);
+		opacity: 1;
+		transition: transform 0.3s ease, opacity 0.3s ease;
 	}
 
-	.site-header.transparent .nav-link {
-		color: rgba(255, 255, 255, 0.85);
-	}
-
-	.site-header.transparent .nav-link:hover,
-	.site-header.transparent .nav-link.active {
-		color: var(--color-h1);
-	}
-
-	.site-header.transparent :global(.theme-toggle) {
-		color: var(--color-h1);
-	}
-
-	.site-header.transparent :global(.toggle-icon) {
-		filter: invert(1);
-	}
-
-	.site-header.transparent :global(.toggle-track) {
-		background-color: rgba(255, 255, 255, 0.22);
-		border-color: rgba(255, 255, 255, 0.45);
-	}
-
-	.site-header.transparent :global(.toggle-thumb) {
-		background-color: #ffffff;
+	.site-header.is-hidden {
+		transform: translateY(-100%);
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.header-inner {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: var(--space-sm);
-		padding-top: 4.5rem;
-		padding-bottom: var(--space-md);
+		justify-content: space-between;
+		width: 100%;
+		height: 100%;
+		padding-inline: var(--space-md);
 	}
 
-	.brand {
+	.header-brand {
 		display: inline-flex;
 		align-items: center;
 		text-decoration: none;
 	}
 
-	.brand-logo {
-		height: 4.5rem;
+	.header-logo {
+		height: 26px;
 		width: auto;
 	}
 
-	.nav-list {
-		display: flex;
-		flex-wrap: wrap;
+	/* Modo claro: logo negro; modo oscuro: logo blanco */
+	.logo-light {
+		display: block;
+	}
+	.logo-dark {
+		display: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .logo-light {
+			display: none;
+		}
+		:global(:root:not([data-theme='light'])) .logo-dark {
+			display: block;
+		}
+	}
+
+	:global(:root[data-theme='dark']) .logo-light {
+		display: none;
+	}
+	:global(:root[data-theme='dark']) .logo-dark {
+		display: block;
+	}
+
+	.menu-btn {
+		display: inline-flex;
+		align-items: center;
 		justify-content: center;
-		gap: var(--space-sm) var(--space-md);
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		background: transparent;
+		border: none;
+		border-radius: var(--radius-sm);
+		color: var(--color-h3);
+		cursor: pointer;
+		transition: background-color 0.2s ease, color 0.2s ease;
+	}
+
+	.menu-btn:hover {
+		background-color: var(--color-surface);
+		color: var(--color-primary);
+	}
+
+	.menu-btn:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+	}
+
+	/* Overlay del menú lateral */
+	.drawer-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		background-color: rgba(0, 0, 0, 0.45);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.25s ease;
+	}
+
+	.drawer-backdrop.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* Menú lateral desplegable (desde la derecha, fondo sólido) */
+	.drawer {
+		position: fixed;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		z-index: 60;
+		width: min(80vw, 18rem);
+		display: flex;
+		flex-direction: column;
+		padding: var(--space-md);
+		background-color: #fff9f3;
+		border-left: 1px solid var(--color-border);
+		transform: translateX(100%);
+		transition: transform 0.3s ease;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .drawer {
+			background-color: #181818;
+		}
+	}
+
+	:global(:root[data-theme='dark']) .drawer {
+		background-color: #181818;
+	}
+
+	.drawer.is-open {
+		transform: translateX(0);
+	}
+
+	.drawer-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: var(--space-md);
+		margin-bottom: var(--space-md);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.drawer-title {
+		font-weight: 700;
+		font-size: var(--text-lg);
+		color: var(--color-h3);
+	}
+
+	.drawer-nav {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.nav-link {
-		display: inline-block;
-		padding-block: var(--space-xs);
-		color: var(--color-text-muted);
-		text-decoration: none;
+	.drawer-link {
+		display: block;
+		padding: 0.625rem 0.75rem;
+		border-radius: var(--radius-sm);
+		color: var(--color-text);
 		font-weight: 500;
+		text-decoration: none;
+		transition: background-color 0.2s ease, color 0.2s ease;
 	}
 
-	.nav-link:hover,
-	.nav-link.active {
+	.drawer-link:hover {
+		background-color: var(--color-surface);
 		color: var(--color-primary);
 	}
 
-	.nav-link.active {
-		border-bottom: 2px solid var(--color-primary);
+	.drawer-link.active {
+		background-color: var(--color-surface);
+		color: var(--color-primary);
+		font-weight: 600;
 	}
 
 	@media (min-width: 48rem) {
-		.header-toggle {
-			top: var(--space-xl);
-			right: var(--space-xl);
-		}
-
 		.header-inner {
-			padding-top: 3rem;
-		}
-
-		.brand-logo {
-			height: 6rem;
+			padding-inline: var(--space-lg);
 		}
 	}
 </style>
