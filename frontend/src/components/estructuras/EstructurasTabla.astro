@@ -1,0 +1,45 @@
+---
+---
+
+<section class="estructuras-tabla">
+	<div class="container">
+		<div class="table-scroll">
+			<!-- Pegá aquí el código HTML de tu tabla -->
+			<p class="table-placeholder">Espacio para la tabla HTML.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.estructuras-tabla {
+		padding-block: var(--space-xl);
+		background-color: var(--color-bg);
+	}
+
+	.table-scroll {
+		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.table-placeholder {
+		padding: var(--space-lg);
+		text-align: center;
+		background-color: var(--color-surface);
+		border: 2px dashed var(--color-border);
+		color: var(--color-text-muted);
+		margin-bottom: 0;
+	}
+
+	.table-scroll :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.table-scroll :global(th),
+	.table-scroll :global(td) {
+		padding: var(--space-sm) var(--space-md);
+		border: 1px solid var(--color-border);
+		text-align: left;
+	}
+</style>
