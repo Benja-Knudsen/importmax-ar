@@ -1,0 +1,88 @@
+---
+export interface MediaTextItem {
+	titulo: string;
+	texto: string;
+	imagenAlt?: string;
+}
+
+interface Props {
+	items?: MediaTextItem[];
+}
+
+const defaultItems: MediaTextItem[] = [
+	{
+		titulo: 'Título de ejemplo 1',
+		texto: 'Descripción pendiente para acompañar la primera imagen.',
+		imagenAlt: 'Imagen de estructura de rápido montaje 1',
+	},
+	{
+		titulo: 'Título de ejemplo 2',
+		texto: 'Descripción pendiente para acompañar la segunda imagen.',
+		imagenAlt: 'Imagen de estructura de rápido montaje 2',
+	},
+];
+
+const { items = defaultItems } = Astro.props;
+---
+
+<div class="media-text-list">
+	{
+		items.map((item) => (
+			<article class="media-text-row">
+				<div class="media-col">
+					<div class="image-placeholder" aria-hidden="true">
+						<span>Espacio para imagen</span>
+					</div>
+				</div>
+
+				<div class="text-col">
+					<h3>{item.titulo}</h3>
+					<p>{item.texto}</p>
+				</div>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.media-text-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xl);
+	}
+
+	.media-text-row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-lg);
+		align-items: center;
+	}
+
+	.image-placeholder {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		padding: var(--space-sm);
+		text-align: center;
+		background-color: var(--color-surface);
+		border: 2px dashed var(--color-border);
+		color: var(--color-text-muted);
+		font-size: var(--text-sm);
+	}
+
+	.text-col h3 {
+		margin-bottom: var(--space-xs);
+	}
+
+	.text-col p {
+		margin-bottom: 0;
+	}
+
+	@media (min-width: 48rem) {
+		.media-text-row {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: var(--space-xl);
+		}
+	}
+</style>
