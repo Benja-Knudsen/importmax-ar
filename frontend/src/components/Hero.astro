@@ -29,6 +29,10 @@ import logoImportmax from '../assets/logo-importmax.png';
 			PUERTA A PUERTA
 		</h1>
 	</div>
+
+	<a href="/estructuras-de-rapido-montaje" class="hero-cta">
+		Estructuras de Rápido Montaje
+	</a>
 </section>
 
 <style>
@@ -112,7 +116,43 @@ import logoImportmax from '../assets/logo-importmax.png';
 		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 	}
 
+	.hero-cta {
+		position: absolute;
+		right: var(--space-md);
+		bottom: var(--space-md);
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 0.875rem;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: rgba(255, 255, 255, 0.92);
+		background-color: rgba(0, 0, 0, 0.35);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: var(--radius-sm);
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+		text-decoration: none;
+		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+	}
+
+	.hero-cta:hover {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+		color: var(--color-h1);
+	}
+
+	.hero-cta:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+	}
+
 	@media (min-width: 48rem) {
+		.hero-cta {
+			right: var(--space-xl);
+			bottom: var(--space-lg);
+		}
+
 		.hero-toggle {
 			top: var(--space-xl);
 			right: var(--space-xl);
