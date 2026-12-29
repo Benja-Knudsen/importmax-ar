@@ -2,12 +2,38 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-import opCabezal1 from '../assets/inicio/operaciones/op-cabezal-1.jpg';
-import opCabezal2 from '../assets/inicio/operaciones/op-cabezal-2.jpg';
-import opCabezal3 from '../assets/inicio/operaciones/op-cabezal-3.png';
+import opCabezal1 from '../assets/inicio/operaciones/op-cabezal-1.avif';
+import opCabezal2 from '../assets/inicio/operaciones/op-cabezal-2.avif';
+import opCabezal3 from '../assets/inicio/operaciones/op-cabezal-3.avif';
+
+import opEquip1_1 from '../assets/inicio/operaciones/op-equip-completo1-1.avif';
+import opEquip1_2 from '../assets/inicio/operaciones/op-equip-completo1-2.avif';
+import opEquip1_3 from '../assets/inicio/operaciones/op-equip-completo1-3.avif';
+import opEquip1_4 from '../assets/inicio/operaciones/op-equip-completo1-4.avif';
+import opEquip1_5 from '../assets/inicio/operaciones/op-equip-completo1-5.avif';
+
+import opEquip2_1 from '../assets/inicio/operaciones/op-equip-completo2-1.avif';
+import opEquip2_2 from '../assets/inicio/operaciones/op-equip-completo2-2.avif';
+import opEquip2_3 from '../assets/inicio/operaciones/op-equip-completo2-3.avif';
+import opEquip2_4 from '../assets/inicio/operaciones/op-equip-completo2-4.avif';
+import opEquip2_5 from '../assets/inicio/operaciones/op-equip-completo2-5.avif';
+import opEquip2_6 from '../assets/inicio/operaciones/op-equip-completo2-6.avif';
+import opEquip2_7 from '../assets/inicio/operaciones/op-equip-completo2-7.avif';
+import opEquip2_8 from '../assets/inicio/operaciones/op-equip-completo2-8.mp4';
+import opEquip2_9 from '../assets/inicio/operaciones/op-equip-completo2-9.avif';
+
+import opEquip3_1 from '../assets/inicio/operaciones/op-equip-completo3-1.avif';
+import opEquip3_2 from '../assets/inicio/operaciones/op-equip-completo3-2.avif';
+import opEquip3_3 from '../assets/inicio/operaciones/op-equip-completo3-3.avif';
+import opEquip3_4 from '../assets/inicio/operaciones/op-equip-completo3-4.avif';
+import opEquip3_5 from '../assets/inicio/operaciones/op-equip-completo3-5.avif';
+import opEquip3_6 from '../assets/inicio/operaciones/op-equip-completo3-6.avif';
+import opEquip3_7 from '../assets/inicio/operaciones/op-equip-completo3-7.avif';
+import opEquip3_8 from '../assets/inicio/operaciones/op-equip-completo3-8.avif';
 
 export interface TimelineImage {
 	src?: ImageMetadata;
+	video?: string;
 	alt: string;
 	placeholder?: string;
 }
@@ -51,8 +77,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip1_1,
 						alt: 'Búsqueda e inspección del equipo completo de cosecha en USA',
-						placeholder: 'op-equip-completo1-1',
+					},
+					{
+						src: opEquip1_2,
+						alt: 'Búsqueda e inspección del equipo completo de cosecha en USA',
 					},
 				],
 			},
@@ -64,8 +94,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip1_3,
 						alt: 'Logística especializada y adecuación para transporte a puerto',
-						placeholder: 'op-equip-completo1-2',
+					},
+					{
+						src: opEquip1_4,
+						alt: 'Logística especializada y adecuación para transporte a puerto',
 					},
 				],
 			},
@@ -78,8 +112,8 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
-						alt: 'Delivery en terminal portuaria y lavado intensivo',
-						placeholder: 'op-equip-completo1-3',
+						src: opEquip1_5,
+						alt: 'Fumigación fitosanitaria y configuración del eje trasero',
 					},
 				],
 			},
@@ -93,8 +127,8 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
-						alt: 'Despacho de aduanas y logística final al cliente',
-						placeholder: 'op-equip-completo1-4',
+						src: opEquip1_1,
+						alt: 'Despacho de aduanas',
 					},
 				],
 			},
@@ -116,8 +150,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip2_1,
 						alt: 'Búsqueda, inspección y compra directa a farmer en USA',
-						placeholder: 'op-equip-completo2-1',
+					},
+					{
+						src: opEquip2_2,
+						alt: 'Búsqueda, inspección y compra directa a farmer en USA',
 					},
 				],
 			},
@@ -129,12 +167,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip2_3,
 						alt: 'Lavado intensivo en ubicación original',
-						placeholder: 'op-equip-completo2-2',
 					},
 					{
+						src: opEquip2_4,
 						alt: 'Logística especializada para traslado a puerto',
-						placeholder: 'op-equip-completo2-3',
 					},
 				],
 			},
@@ -147,12 +185,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip2_5,
 						alt: 'Delivery en terminal portuaria y asistencia mecánica',
-						placeholder: 'op-equip-completo2-4',
 					},
 					{
-						alt: 'Fumigación fitosanitaria en terminal portuaria',
-						placeholder: 'op-equip-completo2-5',
+						src: opEquip2_6,
+						alt: 'Asistencia técnica en terminal portuaria',
 					},
 				],
 			},
@@ -165,8 +203,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
-						alt: 'Despacho de aduanas y logística final al cliente',
-						placeholder: 'op-equip-completo2-6',
+						src: opEquip2_7,
+						alt: 'Despacho de aduanas',
+					},
+					{
+						src: opEquip2_9,
+						alt: 'Logística final al cliente',
 					},
 				],
 			},
@@ -187,12 +229,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip3_1,
 						alt: 'Búsqueda del equipo solicitado en distintos proveedores',
-						placeholder: 'op-equip-completo3-1',
 					},
 					{
+						src: opEquip3_2,
 						alt: 'Inspección del equipo en USA',
-						placeholder: 'op-equip-completo3-2',
 					},
 				],
 			},
@@ -204,8 +246,8 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip3_3,
 						alt: 'Negociación con modificaciones mecánicas y compra del equipo',
-						placeholder: 'op-equip-completo3-3',
 					},
 				],
 			},
@@ -219,12 +261,12 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
+						src: opEquip3_4,
 						alt: 'Delivery en terminal portuaria y lavado intensivo',
-						placeholder: 'op-equip-completo3-4',
 					},
 					{
+						src: opEquip3_5,
 						alt: 'Fumigación fitosanitaria y exportación desde USA',
-						placeholder: 'op-equip-completo3-5',
 					},
 				],
 			},
@@ -237,16 +279,16 @@ const defaultTabs: OperationTab[] = [
 				],
 				imagenes: [
 					{
-						alt: 'Despacho de aduanas',
-						placeholder: 'op-equip-completo3-6',
-					},
-					{
-						alt: 'Gestión fiscal de la operación',
-						placeholder: 'op-equip-completo3-7',
-					},
-					{
+						src: opEquip3_8,
 						alt: 'Logística final al cliente',
-						placeholder: 'op-equip-completo3-8',
+					},
+					{
+						src: opEquip3_6,
+						alt: 'Despacho de aduanas',
+					},
+					{
+						src: opEquip3_7,
+						alt: 'Gestión fiscal de la operación',
 					},
 				],
 			},
@@ -349,7 +391,16 @@ const { tabs = defaultTabs } = Astro.props;
 								data-count={item.imagenes.length}
 							>
 								{item.imagenes.map((img) =>
-									img.src ? (
+									img.video ? (
+										<video
+											src={img.video}
+											aria-label={img.alt}
+											class="timeline-image"
+											controls
+											preload="none"
+											playsinline
+										/>
+									) : img.src ? (
 										<Image
 											src={img.src}
 											alt={img.alt}
