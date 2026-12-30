@@ -53,6 +53,10 @@ export interface OperationTab {
 	titulo?: string;
 	descripcion?: string;
 	items: TimelineItem[];
+	video?: {
+		src: string;
+		alt: string;
+	};
 }
 
 interface Props {
@@ -214,6 +218,10 @@ const defaultTabs: OperationTab[] = [
 				],
 			},
 		],
+		video: {
+			src: opEquip2_8,
+			alt: 'Video de la operación - Equipo de cosecha de particular',
+		},
 	},
 	{
 		id: 'equipo-completo-3',
@@ -445,6 +453,19 @@ const { tabs = defaultTabs } = Astro.props;
 						</li>
 					))}
 				</ol>
+
+				{tab.video && (
+					<div class="tab-video-wrapper">
+						<video
+							data-src={tab.video.src}
+							aria-label={tab.video.alt}
+							class="tab-video"
+							controls
+							preload="none"
+							playsinline
+						/>
+					</div>
+				)}
 			</div>
 		))
 	}
@@ -461,6 +482,18 @@ const { tabs = defaultTabs } = Astro.props;
 				tab.setAttribute('aria-selected', String(isSelected));
 				tab.tabIndex = isSelected ? 0 : -1;
 				panels[i].hidden = !isSelected;
+
+				if (isSelected) {
+					panels[i]
+						.querySelectorAll<HTMLVideoElement>('video[data-src]')
+						.forEach((video) => {
+							if (!video.src && video.dataset.src) {
+								video.src = video.dataset.src;
+								video.preload = 'auto';
+								video.load();
+							}
+						});
+				}
 			});
 
 			if (focusTab) {
@@ -655,6 +688,21 @@ const { tabs = defaultTabs } = Astro.props;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-xs);
+	}
+
+	/* Video al pie de una pestaña (ej: operación 2) */
+	.tab-video-wrapper {
+		margin-top: var(--space-xl);
+		display: flex;
+		justify-content: center;
+	}
+
+	.tab-video {
+		width: 100%;
+		max-width: 48rem;
+		height: auto;
+		display: block;
+		background-color: var(--color-dark-surface);
 	}
 
 	/* PC: Zigzag real con línea central y lados alternados */
